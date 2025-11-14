@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dicas Sustentáveis - EcoEnergy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+    * {
+      font-family: 'Poppins', system-ui, sans-serif;
+    }
+
+    /* Fundo ecológico suave - IGUAL AO INDEX E CALCULADORA */
+    body {
+      background: linear-gradient(160deg, #071b16, #0b2a22, #123a2e, #0a211b);
+      background-attachment: fixed;
+      color: #e8f5e9;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Textura orgânica super sutil */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Navbar ECO - IGUAL AO INDEX */
+    .glass-eco {
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    /* Cards eco equilibrados */
+    .card-hover {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(6px);
+      transition: 0.3s;
+    }
+
+    .card-hover:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.18);
+      transform: translateY(-4px);
+    }
+
+    /* Glass suave */
+    .glass {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .dica-card {
+      background: rgba(255,255,255,0.03);
+      border-left: 4px solid #10b981;
+      padding: 1.25rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .dica-card:hover {
+      background: rgba(255,255,255,0.06);
+      transform: translateX(6px);
+      border-color: rgba(142, 246, 200, 0.3);
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15);
+    }
+
+    .economia-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #8ef6c8;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .impacto-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      border: 1px solid;
+    }
+
+    .impacto-financeiro {
+      background: rgba(251, 191, 36, 0.15);
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+
+    .impacto-sustentavel {
+      background: rgba(16, 185, 129, 0.15);
+      color: #8ef6c8;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .categoria {
+      background: rgba(14, 111, 80, 0.2);
+      border-left: 3px solid #8ef6c8;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(142, 246, 200, 0.2);
+    }
+
+    .icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: rgba(142, 246, 200, 0.15);
+      border-radius: 12px;
+      font-size: 1.5rem;
+      margin-right: 1rem;
+      border: 1px solid rgba(142, 246, 200, 0.2);
+    }
+
+    .impacto-alto { border-left-color: #ef4444; }
+    .impacto-medio { border-left-color: #f59e0b; }
+    .impacto-baixo { border-left-color: #10b981; }
+
+    .stat-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .stat-box:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-4px);
+      border-color: rgba(142, 246, 200, 0.3);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #8ef6c8, #7edfc1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .eco-highlight {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+
+    .eco-tip {
+      background: rgba(142, 246, 200, 0.08);
+      border-left: 3px solid #8ef6c8;
+      padding: 0.75rem;
+      border-radius: 6px;
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    nav a {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #8ef6c8;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .lightning {
+      animation: lightning-flash 2s ease-in-out infinite;
+    }
+
+    @keyframes lightning-flash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-icon {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .progress-ring {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto;
+    }
+
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.35s;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: start;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .checklist-item:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(142, 246, 200, 0.3);
+      transform: translateX(4px);
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR ECO - IGUAL AO INDEX -->
+  <nav class="glass-eco flex items-center justify-between px-6 py-4 sticky top-0 z-50">
+    <h1 class="text-xl font-bold text-emerald-300 lightning flex items-center gap-2">
+      <span class="text-2xl">🌿</span> EcoEnergy
+    </h1>
+    <div class="space-x-6 text-sm font-medium">
+      <a href="index.html" class="text-slate-300 hover:text-emerald-300">🏠 Início</a>
+      <a href="calculadora.html" class="text-slate-300 hover:text-emerald-300">⚙️ Calculadora</a>
+      <a href="instrucoes.html" class="text-slate-300 hover:text-emerald-300">📘 Instruções</a>
+      <a href="dicas.html" class="text-emerald-300 font-semibold">💡 Dicas Eco</a>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto p-8 space-y-8">
+    
+    <!-- Header -->
+    <section class="glass p-8 rounded-2xl card-hover text-center">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <span class="text-5xl">🌱</span>
+        <h2 class="text-4xl font-extrabold bg-gradient-to-r from-emerald-300 to-teal-300 bg-clip-text text-transparent">
+          Guia Sustentável de Economia
+        </h2>
+        <span class="text-5xl">💚</span>
+      </div>
+      <p class="text-slate-300 text-lg leading-relaxed max-w-3xl mx-auto">
+        Cada <strong class="text-emerald-300">kWh economizado</strong> é um passo para um planeta mais saudável e uma conta de luz mais leve.
+        Pequenas atitudes geram grandes impactos — para o meio ambiente e para o seu bolso!
+      </p>
+    </section>
+
+    <!-- Estatísticas de Impacto -->
+    <section class="grid md:grid-cols-4 gap-4">
+      <div class="stat-box glass">
+        <div class="text-4xl mb-2">💰</div>
+        <div class="stat-value">30%</div>
+        <div class="text-sm text-slate-300 mt-1">Economia Potencial</div>
+      </div>
+      <div class="stat-box glass">
+        <div class="text-4xl mb-2">📈</div>
+        <div class="stat-value">R$ 200+</div>
+        <div class="text-sm text-slate-300 mt-1">Economia mensal</div>
+      </div>
+      <div class="stat-box glass">
+        <div class="text-4xl mb-2">🌍</div>
+        <div class="stat-value">15%</div>
+        <div class="text-sm text-slate-300 mt-1">Menos desperdício</div>
+      </div>
+      <div class="stat-box glass">
+        <div class="text-4xl mb-2">⚡</div>
+        <div class="stat-value">80%</div>
+        <div class="text-sm text-slate-300 mt-1">Menos com LED</div>
+      </div>
+    </section>
+
+    <!-- Box Destaque -->
+    <section class="glass p-6 rounded-2xl card-hover">
+      <div class="section-header">
+        <span class="icon-badge float-icon">🎯</span>
+        <h3 class="text-2xl font-bold text-emerald-300">Por que economizar energia?</h3>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="eco-highlight">
+          <h4 class="font-bold text-emerald-300 mb-3 flex items-center gap-2">
+            <span>🌿</span> Impacto Sustentável
+          </h4>
+          <ul class="space-y-2 text-sm text-slate-300">
+            <li>✔ <strong>Recursos naturais:</strong> Menos energia = menos demanda nas usinas</li>
+            <li>✔ <strong>Conscientização:</strong> Hábitos sustentáveis inspiram outros</li>
+            <li>✔ <strong>Futuro melhor:</strong> Preservação para próximas gerações</li>
+            <li>✔ <strong>Menos desperdício:</strong> Uso inteligente dos recursos disponíveis</li>
+          </ul>
+        </div>
+        <div class="eco-highlight">
+          <h4 class="font-bold text-amber-400 mb-3 flex items-center gap-2">
+            <span>💰</span> Benefício Financeiro
+          </h4>
+          <ul class="space-y-2 text-sm text-slate-300">
+            <li>✔ <strong>Economia imediata:</strong> Conta de luz até 40% menor</li>
+            <li>✔ <strong>Longo prazo:</strong> R$ 2.400+ economizados por ano</li>
+            <li>✔ <strong>Valorização do imóvel:</strong> Casa eficiente vale mais</li>
+            <li>✔ <strong>Menos manutenção:</strong> Equipamentos duram mais tempo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="eco-tip">
+        <strong>💡 Você sabia?</strong> Uma família que reduz 100 kWh/mês economiza R$ 1.164/ano e contribui ativamente para um consumo mais responsável e sustentável!
+      </div>
+    </section>
+
+    <!-- Categoria: Iluminação -->
+    <section class="glass p-6 rounded-2xl card-hover">
+      <div class="section-header">
+        <span class="icon-badge float-icon">💡</span>
+        <h3 class="text-2xl font-semibold text-emerald-300">Iluminação Sustentável</h3>
+      </div>
+
+      <div class="dica-card impacto-alto">
+        <div class="flex items-start justify-between mb-3 flex-wrap gap-2">
+          <strong class="text-lg text-slate-100">Troque TODAS as lâmpadas por LED</strong>
+          <div class="flex gap-2 flex-wrap">
+            <span class="impacto-badge impacto-sustentavel">🌱 Sustentável</span>
+            <span class="impacto-badge impacto-financeiro">💰 ATÉ 80%</span>
+          </div>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed mb-3">
+          Lâmpadas LED consomem até <strong>80% menos energia</strong> que incandescentes e duram 25x mais (até 25.000 horas). 
+          Isso significa menos lixo eletrônico, menos desperdício e muito mais economia!
+        </p>
+        <div class="eco-highlight">
+          <strong class="text-emerald-300">🌍 Impacto sustentável:</strong>
+          <p class="text-xs mt-1">10 lâmpadas LED reduzem significativamente o consumo mensal de energia da residência</p>
+        </div>
+        <div class="eco-tip">
+          💰 <strong>Economia:</strong> R$ 180-240/ano | 🌿 <strong>Durabilidade:</strong> Menos trocas = menos resíduo
+        </div>
+      </div>
+
+      <div class="dica-card impacto-medio">
+        <div class="flex items-start justify-between mb-2">
+          <strong class="text-lg text-slate-100">Aproveite a luz natural ao máximo</strong>
+          <span class="impacto-badge impacto-sustentavel">🌞 Zero custo</span>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Abra cortinas e persianas durante o dia. A luz solar é 100% gratuita e limpa! 
+          Pinte paredes com cores claras para refletir mais luz natural.
+        </p>
+        <div class="eco-tip">
+          🌿 Usar 3h menos de iluminação artificial/dia representa grande economia mensal
+        </div>
+      </div>
+    </section>
+
+    <!-- Categoria: Climatização -->
+    <section class="glass p-6 rounded-2xl card-hover">
+      <div class="section-header">
+        <span class="icon-badge float-icon">❄️</span>
+        <h3 class="text-2xl font-semibold text-emerald-300">Climatização Consciente</h3>
+      </div>
+
+      <div class="dica-card impacto-alto">
+        <div class="flex items-start justify-between mb-3 flex-wrap gap-2">
+          <strong class="text-lg text-slate-100">Configure ar-condicionado para 23-24°C</strong>
+          <div class="flex gap-2 flex-wrap">
+            <span class="impacto-badge impacto-sustentavel">🌱 Eficiente</span>
+            <span class="impacto-badge impacto-financeiro">💰 ATÉ 30%</span>
+          </div>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed mb-3">
+          Cada grau a menos aumenta consumo em <strong>6-8%</strong>. Configurar para 23°C em vez de 18°C 
+          reduz drasticamente o impacto na conta de luz mantendo o conforto!
+        </p>
+        <div class="eco-highlight">
+          <strong class="text-emerald-300">🌱 Uso inteligente:</strong>
+          <p class="text-xs mt-1">Temperatura adequada = conforto + economia + menor demanda energética</p>
+        </div>
+        <div class="eco-tip">
+          💰 <strong>Economia:</strong> R$ 600-1.200/ano | 🌿 <strong>Dica:</strong> Use timer para desligar automaticamente
+        </div>
+      </div>
+
+      <div class="dica-card impacto-medio">
+        <div class="flex items-start justify-between mb-2 flex-wrap gap-2">
+          <strong class="text-lg text-slate-100">Prefira ventiladores sempre que possível</strong>
+          <span class="impacto-badge impacto-sustentavel">🌱 -95% energia</span>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Ventilador consome <strong>20x menos</strong> que ar-condicionado. Em dias amenos, 
+          é a escolha mais sustentável e econômica.
+        </p>
+        <div class="eco-tip">
+          🌿 Trocar 4h de ar-condicionado por ventilador/dia = Economia significativa mensal
+        </div>
+      </div>
+    </section>
+
+    <!-- Categoria: Chuveiro -->
+    <section class="glass p-6 rounded-2xl card-hover">
+      <div class="section-header">
+        <span class="icon-badge float-icon">🚿</span>
+        <h3 class="text-2xl font-semibold text-emerald-300">Banho Sustentável</h3>
+      </div>
+
+      <div class="dica-card impacto-alto">
+        <div class="flex items-start justify-between mb-3 flex-wrap gap-2">
+          <strong class="text-lg text-slate-100">Reduza o tempo de banho</strong>
+          <div class="flex gap-2 flex-wrap">
+            <span class="impacto-badge impacto-sustentavel">🌱 💧 Duplo benefício</span>
+            <span class="impacto-badge impacto-financeiro">💰 ATÉ 40%</span>
+          </div>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed mb-3">
+          Reduzir banho de 15 para 8 minutos economiza <strong>energia E água</strong>! 
+          É um dos maiores impactos positivos que você pode ter no dia a dia.
+        </p>
+        <div class="eco-highlight">
+          <strong class="text-emerald-300">🌍 Duplo benefício:</strong>
+          <p class="text-xs mt-1">7 min menos/dia = Grande economia + 25.500 litros de água preservados/ano!</p>
+        </div>
+        <div class="eco-tip">
+          💰 <strong>Economia:</strong> R$ 360-720/ano por pessoa | 🌿 <strong>Água:</strong> 127 dias de consumo preservado
+        </div>
+      </div>
+
+      <div class="dica-card impacto-medio">
+        <div class="flex items-start justify-between mb-2">
+          <strong class="text-lg text-slate-100">Considere aquecimento solar</strong>
+          <span class="impacto-badge impacto-sustentavel">☀️ 100% limpo</span>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Aquecedor solar pode reduzir consumo do chuveiro em até 70%, usando energia 100% renovável e gratuita do sol.
+        </p>
+        <div class="eco-tip">
+          🌿 Investimento que se paga em 3-5 anos com economia contínua depois!
+        </div>
+      </div>
+    </section>
+
+    <!-- Categoria: Geladeira -->
+    <section class="glass p-6 rounded-2xl card-hover">
+      <div class="section-header">
+        <span class="icon-badge float-icon">🧊</span>
+        <h3 class="text-2xl font-semibold text-emerald-300">Refrigeração Eficiente</h3>
+      </div>
+
+      <div class="dica-card impacto-alto">
+        <div class="flex items-start justify-between mb-3 flex-wrap gap-2">
+          <strong class="text-lg text-slate-100">Troque geladeira antiga por modelo A+++</strong>
+          <div class="flex gap-2 flex-wrap">
+            <span class="impacto-badge impacto-sustentavel">🌱 -50% consumo</span>
+            <span class="impacto-badge impacto-financeiro">💰 Longo prazo</span>
+          </div>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed mb-3">
+          Geladeiras antigas (10+ anos) consomem até <strong>2x mais</strong> que modelos novos classe A. 
+          O investimento se paga em 3-5 anos e a economia é permanente!
+        </p>
+        <div class="eco-highlight">
+          <strong class="text-emerald-300">🌱 Tecnologia moderna:</strong>
+          <p class="text-xs mt-1">Eficiência energética classe A = Menos desperdício durante décadas de uso</p>
+        </div>
+        <div class="eco-tip">
+          💰 <strong>Economia:</strong> R$ 300-500/ano | 🌿 <strong>Durabilidade:</strong> 20-25 anos economizando
+        </div>
+      </div>
+
+      <div class="dica-card impacto-medio">
+        <div class="flex items-start justify-between mb-2">
+          <strong class="text-lg text-slate-100">Mantenha a temperatura ideal</strong>
+          <span class="impacto-badge impacto-financeiro">💰 10-15%</span>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Geladeira: 3-5°C | Freezer: -15 a -18°C. Temperaturas mais baixas desperdiçam energia sem necessidade.
+        </p>
+        <div class="eco-tip">
+          🌿 Verifique borrachas de vedação regularmente para máxima eficiência
+        </div>
+      </div>
+    </section>
+
+    <!-- Categoria: Investimentos Sustentáveis -->
+    <section class="glass p-6 rounded-2xl card-hover">
+      <div class="section-header">
+        <span class="icon-badge float-icon">🌟</span>
+        <h3 class="text-2xl font-semibold text-emerald-300">Investimentos Verdes</h3>
+      </div>
+
+      <div class="dica-card impacto-alto">
+        <div class="flex items-start justify-between mb-3 flex-wrap gap-2">
+          <strong class="text-lg text-slate-100">Energia Solar Residencial</strong>
+          <div class="flex gap-2 flex-wrap">
+            <span class="impacto-badge impacto-sustentavel">☀️ Energia limpa</span>
+            <span class="impacto-badge impacto-financeiro">💰 -95% conta</span>
+          </div>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed mb-3">
+          Painéis solares podem reduzir sua conta em <strong>até 95%</strong> usando energia 100% limpa e renovável. 
+          Investimento se paga em 4-7 anos e painéis duram 25+ anos!
+        </p>
+        <div class="eco-highlight">
+          <strong class="text-emerald-300">🌍 Transformação sustentável:</strong>
+          <p class="text-xs mt-1">Energia solar = Independência energética + Contribuição real para sustentabilidade</p>
+        </div>
+        <div class="eco-tip">
+          💰 <strong>Economia 25 anos:</strong> R$ 90.000+ | 🌿 <strong>Impacto:</strong> Energia limpa e renovável
+        </div>
+      </div>
+
+      <div class="dica-card impacto-medio">
+        <div class="flex items-start justify-between mb-2 flex-wrap gap-2">
+          <strong class="text-lg text-slate-100">Eletrodomésticos com Selo Procel A</strong>
+          <span class="impacto-badge impacto-sustentavel">🌱 -30 a 50%</span>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Sempre procure o selo Procel A (mais eficiente) ao comprar. Gasta menos energia, dura mais e é mais sustentável.
+        </p>
+        <div class="eco-tip">
+          🌿 Casa toda com Procel A = Economia significativa durante toda vida útil dos aparelhos
+        </div>
+      </div>
+    </section>
+
+    <!-- Checklist Ação Imediata -->
+    <section class="glass p-6 rounded-2xl card-hover">
+      <h3 class="text-2xl font-semibold text-emerald-300 mb-4 flex items-center gap-2">
+        <span>✅</span> Checklist: Comece Hoje Mesmo!
+      </h3>
+      <p class="text-slate-300 mb-6">Marque as ações que você já implementou e veja seu progresso rumo a uma vida mais sustentável e econômica:</p>
+      
+      <div class="grid md:grid-cols-2 gap-3">
+        <label class="checklist-item">
+          <input type="checkbox" class="eco-checkbox">
+          <span class="text-sm text-slate-300">🌱 Trocar 5 lâmpadas por LED (economia de R$ 15-20/mês)</span>
+        </label>
+        
+        <label class="checklist-item">
+          <input type="checkbox" class="eco-checkbox">
+          <span class="text-sm text-slate-300">❄️ Regular ar-condicionado para 24°C (economia de R$ 50-100/mês)</span>
+        </label>
+        
+        <label class="checklist-item">
+          <input type="checkbox" class="eco-checkbox">
+          <span class="text-sm text-slate-300">🚿 Reduzir tempo de banho em 5 min (economia de R$ 30-60/mês)</span>
+        </label>
+        
+        <label class="checklist-item">
+          <input type="checkbox" class="eco-checkbox">
+          <span class="text-sm text-slate-300">🧊 Regular temperatura da geladeira (economia de R$ 10-15/mês)</span>
+        </label>
+        
+        <label class="checklist-item">
+          <input type="checkbox" class="eco-checkbox">
+          <span class="text-sm text-slate-300">🌞 Usar luz natural 3h+ por dia (economia de R$ 8-12/mês)</span>
+        </label>
+        
+        <label class="checklist-item">
+          <input type="checkbox" class="eco-checkbox">
+          <span class="text-sm text-slate-300">💨 Preferir ventilador ao ar-condicionado (economia de R$ 40-80/mês)</span>
+        </label>
+        
+        <label class="checklist-item">
+          <input type="checkbox" class="eco-checkbox">
+          <span class="text-sm text-slate-300">🔌 Desligar aparelhos da tomada (standby = R$ 15-25/mês)</span>
+        </label>
+        
+        <label class="checklist-item">
+          <input type="checkbox" class="eco-checkbox">
+          <span class="text-sm text-slate-300">📊 Fazer levantamento na calculadora (consciência!)</span>
+        </label>
+      </div>
+
+      <div class="eco-highlight mt-6">
+        <div class="flex items-center justify-between flex-wrap gap-4">
+          <div>
+            <strong class="text-emerald-300 text-lg">Seu Impacto Total:</strong>
+            <p class="text-sm text-slate-300 mt-1">Complete todas as ações acima e economize:</p>
+          </div>
+          <div class="text-right">
+            <div class="stat-value text-3xl" id="impactoTotal">R$ 168</div>
+            <div class="text-xs text-slate-400">a R$ 312/mês economizados</div>
+            <div class="text-xs text-emerald-300 mt-1">≈ R$ 2.016 a R$ 3.744/ano! 💰</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculadora de Economia -->
+    <section class="glass p-6 rounded-2xl card-hover">
+      <div class="section-header">
+        <span class="icon-badge float-icon">🧮</span>
+        <h3 class="text-2xl font-semibold text-emerald-300">Calculadora de Economia Anual</h3>
+      </div>
+      <p class="text-slate-300 mb-6">Veja quanto você pode economizar ao longo do tempo com suas atitudes sustentáveis:</p>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-300 mb-2">Economia mensal estimada (R$):</label>
+            <input 
+              type="number" 
+              id="economiaEstimada" 
+              value="200" 
+              min="0" 
+              step="10"
+              class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white focus:border-emerald-300 focus:ring-2 focus:ring-emerald-300/20 outline-none transition"
+            >
+          </div>
+          <button 
+            onclick="calcularEconomia()" 
+            class="w-full px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold rounded-lg hover:from-emerald-600 hover:to-teal-600 transition-all transform hover:scale-105"
+          >
+            💰 Calcular Economia
+          </button>
+        </div>
+        
+        <div id="resultadoEconomia" class="space-y-3" style="display: none;">
+          <div class="eco-highlight">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm text-slate-300">💰 Economia anual:</span>
+              <strong class="text-emerald-300 text-lg" id="economiaAnual">R$ 0</strong>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm text-slate-300">📅 Em 5 anos:</span>
+              <strong class="text-emerald-300 text-lg" id="economia5Anos">R$ 0</strong>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm text-slate-300">🎯 Em 10 anos:</span>
+              <strong class="text-emerald-300 text-lg" id="economia10Anos">R$ 0</strong>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-slate-300">🌱 Redução de desperdício:</span>
+              <strong class="text-amber-400 text-lg" id="reducaoKwh">0 kWh/ano</strong>
+            </div>
+          </div>
+          <div class="text-xs text-center text-slate-400 mt-3">
+            * Considerando tarifa média de R$ 0,97/kWh
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metas Sustentáveis -->
+    <section class="glass p-6 rounded-2xl card-hover">
+      <div class="section-header">
+        <span class="icon-badge float-icon">🎯</span>
+        <h3 class="text-2xl font-semibold text-emerald-300">Metas de Sustentabilidade</h3>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="eco-highlight text-center p-6" style="background: rgba(205, 127, 50, 0.15); border-color: rgba(251, 191, 36, 0.3);">
+          <div class="text-4xl mb-3">🥉</div>
+          <h4 class="font-bold text-amber-400 mb-2"></h4>
+	  <h4 class="font-bold text-[rgba(106,096,106,1)] mb-2">Meta Bronze</h4>
+          <p class="text-sm text-slate-300 mb-3">Reduzir <strong>10%</strong> do consumo</p>
+          <div class="text-xs text-slate-400">
+            <div>≈ R$ 140/ano economizados</div>
+            <div>🌱 Consumo mais consciente</div>
+          </div>
+        </div>
+
+        <div class="eco-highlight text-center p-6" style="background: rgba(196, 196, 196, 0.15); border-color: rgba(251, 191, 36, 0.3);">
+          <div class="text-4xl mb-3">🥈</div>
+     <h4 class="font-bold text-[rgba(196,196,196,1)] mb-2">Meta Prata</h4>
+          <p class="text-sm text-slate-300 mb-3">Reduzir <strong>20%</strong> do consumo</p>
+          <div class="text-xs text-slate-400">
+            <div>≈ R$ 280/ano economizados</div>
+            <div>🌿 Impacto significativo</div>
+          </div>
+        </div>
+
+        <div class="eco-highlight text-center p-6" style="background: rgba(234, 179, 8, 0.15); border-color: rgba(234, 179, 8, 0.3);">
+          <div class="text-4xl mb-3">🥇</div>
+          <h4 class="font-bold text-yellow-400 mb-2">Meta Ouro</h4>
+          <p class="text-sm text-slate-300 mb-3">Reduzir <strong>30%</strong> do consumo</p>
+          <div class="text-xs text-slate-400">
+            <div>≈ R$ 420/ano economizados</div>
+            <div>🏆 Excelência sustentável</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="eco-tip mt-6">
+        <strong>💡 Dica estratégica:</strong> Comece pela meta Bronze e vá progredindo. Mudanças graduais são mais sustentáveis no comportamento e no planeta!
+      </div>
+    </section>
+
+    <!-- Comparativo de Equipamentos -->
+    <section class="glass p-6 rounded-2xl card-hover">
+      <div class="section-header">
+        <span class="icon-badge float-icon">⚖️</span>
+        <h3 class="text-2xl font-semibold text-emerald-300">Comparativo: Antigo vs Eficiente</h3>
+      </div>
+      
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="text-slate-300 text-left text-xs uppercase border-b border-slate-700">
+            <tr>
+              <th class="pb-3 px-2">Equipamento</th>
+              <th class="pb-3 px-2 text-center">Antigo</th>
+              <th class="pb-3 px-2 text-center">Eficiente</th>
+              <th class="pb-3 px-2 text-center">Economia</th>
+              <th class="pb-3 px-2 text-center">R$/ano*</th>
+            </tr>
+          </thead>
+          <tbody class="text-slate-300">
+            <tr class="border-t border-slate-700/30">
+              <td class="py-3 px-2">💡 Lâmpada (60W)</td>
+              <td class="py-3 px-2 text-center text-red-400">60W</td>
+              <td class="py-3 px-2 text-center text-emerald-400">9W LED</td>
+              <td class="py-3 px-2 text-center font-bold text-amber-400">85%</td>
+              <td class="py-3 px-2 text-center text-emerald-300">R$ 177</td>
+            </tr>
+            <tr class="border-t border-slate-700/30">
+              <td class="py-3 px-2">🧊 Geladeira</td>
+              <td class="py-3 px-2 text-center text-red-400">50 kWh/mês</td>
+              <td class="py-3 px-2 text-center text-emerald-400">25 kWh/mês</td>
+              <td class="py-3 px-2 text-center font-bold text-amber-400">50%</td>
+              <td class="py-3 px-2 text-center text-emerald-300">R$ 291</td>
+            </tr>
+            <tr class="border-t border-slate-700/30">
+              <td class="py-3 px-2">❄️ Ar-condicionado</td>
+              <td class="py-3 px-2 text-center text-red-400">18°C</td>
+              <td class="py-3 px-2 text-center text-emerald-400">24°C</td>
+              <td class="py-3 px-2 text-center font-bold text-amber-400">30%</td>
+              <td class="py-3 px-2 text-center text-emerald-300">R$ 720</td>
+            </tr>
+            <tr class="border-t border-slate-700/30">
+              <td class="py-3 px-2">🚿 Chuveiro</td>
+              <td class="py-3 px-2 text-center text-red-400">15 min</td>
+              <td class="py-3 px-2 text-center text-emerald-400">8 min</td>
+              <td class="py-3 px-2 text-center font-bold text-amber-400">47%</td>
+              <td class="py-3 px-2 text-center text-emerald-300">R$ 540</td>
+            </tr>
+            <tr class="border-t border-slate-700/30 bg-emerald-900/20">
+              <td class="py-3 px-2 font-bold">TOTAL</td>
+              <td class="py-3 px-2 text-center">-</td>
+              <td class="py-3 px-2 text-center">-</td>
+              <td class="py-3 px-2 text-center font-bold text-amber-400">~40%</td>
+              <td class="py-3 px-2 text-center font-bold text-emerald-300">R$ 1.728</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="eco-tip mt-4">
+        💰 <strong>R$ 1.728/ano economizados = 144/mês = Investimento em qualidade de vida!</strong>
+        <p class="text-xs mt-1">* Valores calculados com tarifa média de R$ 0,97/kWh</p>
+      </div>
+    </section>
+
+    <!-- Dicas Extras de Economia -->
+    <section class="glass p-6 rounded-2xl card-hover">
+      <div class="section-header">
+        <span class="icon-badge float-icon">✨</span>
+        <h3 class="text-2xl font-semibold text-emerald-300">Dicas Extras de Economia</h3>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="dica-card impacto-baixo">
+          <strong class="text-slate-100 flex items-center gap-2 mb-2">
+            🔌 Desligue aparelhos em standby
+          </strong>
+          <p class="text-sm text-slate-300">
+            TVs, computadores e carregadores em standby consomem até 10% da conta. 
+            Use filtros de linha com interruptor.
+          </p>
+          <div class="eco-tip">
+            💰 Economia: R$ 15-25/mês
+          </div>
+        </div>
+
+        <div class="dica-card impacto-baixo">
+          <strong class="text-slate-100 flex items-center gap-2 mb-2">
+            🌙 Use horários fora de pico
+          </strong>
+          <p class="text-sm text-slate-300">
+            Evite usar máquina de lavar, ferro e chuveiro entre 18h-21h. 
+            A demanda é menor em outros horários.
+          </p>
+          <div class="eco-tip">
+            🌿 Menos sobrecarga na rede elétrica
+          </div>
+        </div>
+
+        <div class="dica-card impacto-baixo">
+          <strong class="text-slate-100 flex items-center gap-2 mb-2">
+            🧹 Manutenção regular
+          </strong>
+          <p class="text-sm text-slate-300">
+            Limpe filtros de ar-condicionado mensalmente e verifique vedações de geladeira. 
+            Equipamentos bem cuidados consomem menos.
+          </p>
+          <div class="eco-tip">
+            💰 Evita desperdício de até 20%
+          </div>
+        </div>
+
+        <div class="dica-card impacto-baixo">
+          <strong class="text-slate-100 flex items-center gap-2 mb-2">
+            📱 Monitore seu consumo
+          </strong>
+          <p class="text-sm text-slate-300">
+            Use nossa calculadora mensalmente para acompanhar sua evolução. 
+            Consciência é o primeiro passo!
+          </p>
+          <div class="eco-tip">
+            🎯 Acompanhe suas metas
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Final -->
+    <section class="glass p-8 rounded-2xl card-hover text-center">
+      <div class="flex justify-center mb-4">
+        <span class="text-6xl">⚡🌍🌳</span>
+      </div>
+      <h3 class="text-3xl font-bold text-emerald-300 mb-4">Cada Ação Conta!</h3>
+      <p class="text-slate-300 text-lg mb-6 max-w-3xl mx-auto">
+        Você não precisa fazer tudo de uma vez. Comece com pequenas mudanças e vá progredindo. 
+        O importante é dar o primeiro passo rumo a um futuro mais sustentável, econômico e consciente.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a 
+          href="calculadora.html" 
+          class="px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold rounded-lg hover:from-emerald-600 hover:to-teal-600 transition-all transform hover:scale-105 flex items-center gap-2"
+        >
+          🧮 Calcular Meu Consumo
+        </a>
+        <a 
+          href="instrucoes.html" 
+          class="px-8 py-4 bg-white/5 border border-white/20 text-slate-300 font-bold rounded-lg hover:bg-white/10 transition-all transform hover:scale-105 flex items-center gap-2"
+        >
+          📘 Ver Instruções
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-8 text-slate-400 text-sm glass-eco border-t border-white/10 mt-12">
+    <p class="mb-1">🌿 EcoEnergy — Juntos por um consumo mais consciente</p>
+    <p class="text-xs text-slate-500">Cada kWh economizado é um passo para a sustentabilidade • 2025</p>
+  </footer>
+
+  <script>
+    // Calculadora de Economia
+    function calcularEconomia() {
+      const economiaMensal = parseFloat(document.getElementById('economiaEstimada').value) || 0;
+      
+      // Cálculos
+      const economiaAnual = economiaMensal * 12;
+      const economia5Anos = economiaAnual * 5;
+      const economia10Anos = economiaAnual * 10;
+      
+      // Considerando tarifa média de R$ 0,97/kWh
+      const reducaoKwhAnual = Math.round((economiaMensal * 12) / 0.97);
+      
+      // Exibir resultados
+      document.getElementById('resultadoEconomia').style.display = 'block';
+      document.getElementById('economiaAnual').textContent = 'R$ ' + economiaAnual.toFixed(2).replace('.', ',');
+      document.getElementById('economia5Anos').textContent = 'R$ ' + economia5Anos.toFixed(2).replace('.', ',');
+      document.getElementById('economia10Anos').textContent = 'R$ ' + economia10Anos.toFixed(2).replace('.', ',');
+      document.getElementById('reducaoKwh').textContent = reducaoKwhAnual.toLocaleString('pt-BR') + ' kWh';
+      
+      // Animação suave
+      document.getElementById('resultadoEconomia').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Contador de checklist
+    const checkboxes = document.querySelectorAll('.eco-checkbox');
+    const economiasPorAcao = [18, 75, 45, 12.5, 10, 60, 20, 0]; // R$/mês por ação
+    
+    function atualizarImpactoTotal() {
+      let totalEconomia = 0;
+      checkboxes.forEach((checkbox, index) => {
+        if (checkbox.checked) {
+          totalEconomia += economiasPorAcao[index];
+        }
+      });
+      
+      const economiaMin = Math.round(totalEconomia * 0.8);
+      const economiaMax = Math.round(totalEconomia * 1.2);
+      
+      document.getElementById('impactoTotal').textContent = `R$ ${economiaMin}`;
+      const subtitleElement = document.getElementById('impactoTotal').nextElementSibling;
+      subtitleElement.textContent = `a R$ ${economiaMax}/mês economizados`;
+      
+      const anualElement = subtitleElement.nextElementSibling;
+      anualElement.textContent = `≈ R$ ${economiaMin * 12} a R$ ${economiaMax * 12}/ano! 💰`;
+    }
+    
+    checkboxes.forEach(checkbox => {
+      checkbox.addEventListener('change', atualizarImpactoTotal);
+    });
+    
+    // Calcular economia ao carregar
+    window.addEventListener('load', () => {
+      calcularEconomia();
+    });
+
+    // Animação de entrada suave
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '0';
+          entry.target.style.transform = 'translateY(20px)';
+          
+          setTimeout(() => {
+            entry.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }, 100);
+          
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card-hover').forEach(card => {
+      observer.observe(card);
+    });
+
+    console.log('🌿 Dicas Sustentáveis EcoEnergy carregadas com sucesso!');
+  </script>
+
+</body>
+</html>

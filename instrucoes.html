@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instruções — EcoEnergy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+    * {
+      font-family: 'Poppins', system-ui, sans-serif;
+    }
+
+    /* Fundo ecológico suave - IGUAL AO INDEX */
+    body {
+      background: linear-gradient(160deg, #071b16, #0b2a22, #123a2e, #0a211b);
+      background-attachment: fixed;
+      color: #e8f5e9;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Textura orgânica super sutil */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Navbar ECO - IGUAL AO INDEX */
+    .glass-eco {
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    /* Cards eco equilibrados */
+    .card-hover {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(6px);
+      transition: 0.3s;
+    }
+
+    .card-hover:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.18);
+      transform: translateY(-4px);
+    }
+
+    /* Glass suave */
+    .glass {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    /* Nav links */
+    nav a {
+      position: relative;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #8ef6c8;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .lightning {
+      animation: lightning-flash 2s ease-in-out infinite;
+    }
+
+    @keyframes lightning-flash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-icon {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Accordion/Details styling com tema ECO */
+    details {
+      transition: all 0.3s ease;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    details:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(142, 246, 200, 0.3);
+      transform: translateX(4px);
+    }
+
+    details[open] {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(142, 246, 200, 0.5);
+      box-shadow: 0 4px 12px rgba(142, 246, 200, 0.15);
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 1.2rem 1.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #e2e8f0;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      user-select: none;
+    }
+
+    summary:hover {
+      background: rgba(142, 246, 200, 0.08);
+      color: #8ef6c8;
+    }
+
+    details[open] summary {
+      color: #8ef6c8;
+      background: rgba(142, 246, 200, 0.12);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 0;
+      padding-bottom: 1.2rem;
+    }
+
+    summary::marker,
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary .icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    summary .arrow {
+      margin-left: auto;
+      font-size: 0.875rem;
+      transition: transform 0.3s ease;
+      color: #8ef6c8;
+      flex-shrink: 0;
+    }
+
+    details[open] summary .arrow {
+      transform: rotate(180deg);
+    }
+
+    .details-content {
+      padding: 1.5rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    /* Destaques com tema ECO */
+    .destaque {
+      background: rgba(142, 246, 200, 0.12);
+      border-left: 3px solid #8ef6c8;
+      padding: 1rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+    }
+
+    .destaque-blue {
+      background: rgba(59, 130, 246, 0.12);
+      border-left: 3px solid #3b82f6;
+    }
+
+    .destaque-green {
+      background: rgba(16, 185, 129, 0.12);
+      border-left: 3px solid #10b981;
+    }
+
+    .destaque-red {
+      background: rgba(239, 68, 68, 0.12);
+      border-left: 3px solid #ef4444;
+    }
+
+    /* Botões de exemplo com tema ECO */
+    .botao-exemplo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+
+    .btn-indigo {
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-rose {
+      background: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.3);
+    }
+
+    .btn-eco {
+      background: rgba(142, 246, 200, 0.2);
+      color: #8ef6c8;
+      border-color: rgba(142, 246, 200, 0.3);
+    }
+
+    .btn-emerald {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-slate {
+      background: rgba(100, 116, 139, 0.2);
+      color: #cbd5e1;
+      border-color: rgba(100, 116, 139, 0.3);
+    }
+
+    .campo-exemplo {
+      display: inline-block;
+      background: rgba(142, 246, 200, 0.15);
+      border: 1px solid rgba(142, 246, 200, 0.3);
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: #8ef6c8;
+    }
+/* Lista de passos numerados */
+    .lista-passos {
+      list-style: none;
+      padding-left: 0;
+      counter-reset: passo-counter;
+    }
+
+    .lista-passos li {
+      counter-increment: passo-counter;
+      position: relative;
+      padding-left: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .lista-passos li::before {
+      content: counter(passo-counter);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2rem;
+      height: 2rem;
+      background: linear-gradient(135deg, #8ef6c8, #7edfc1);
+      color: #0f172a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.875rem;
+    }
+
+    /* Code block com tema ECO */
+    .code-block {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(142, 246, 200, 0.2);
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      overflow-x: auto;
+    }
+
+    /* Tabela exemplo com tema ECO */
+    .tabela-exemplo {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.875rem;
+    }
+
+    .tabela-exemplo th {
+      background: rgba(142, 246, 200, 0.15);
+      padding: 0.75rem;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 2px solid rgba(142, 246, 200, 0.3);
+    }
+
+    .tabela-exemplo td {
+      padding: 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .tabela-exemplo tr:hover {
+      background: rgba(255,255,255,0.03);
+    }
+
+    /* Search box com tema ECO */
+    .search-box {
+      position: relative;
+      top: 0px;
+      z-index: 40;
+      margin-bottom: 2rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3rem;
+      background: rgba(255,255,255,0.08);
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      color: #e2e8f0;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: rgba(142, 246, 200, 0.5);
+      background: rgba(255,255,255,0.12);
+      box-shadow: 0 0 0 3px rgba(142, 246, 200, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8ef6c8;
+      font-size: 1.25rem;
+    }
+
+    /* Categoria título com tema ECO */
+    .categoria-titulo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #8ef6c8;
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid rgba(142, 246, 200, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: rgba(142, 246, 200, 0.15);
+      border-radius: 12px;
+      font-size: 1.5rem;
+      margin-right: 1rem;
+      border: 1px solid rgba(142, 246, 200, 0.2);
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #8ef6c8, #7edfc1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hidden-search {
+      display: none;
+    }
+
+    /* Checklist items */
+    .checklist-item {
+      display: flex;
+      align-items: start;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .checklist-item:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(142, 246, 200, 0.3);
+      transform: translateX(4px);
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR ECO - IGUAL AO INDEX -->
+  <nav class="glass-eco flex items-center justify-between px-6 py-4 sticky top-0 z-50">
+    <h1 class="text-xl font-bold text-emerald-300 lightning flex items-center gap-2">
+      <span class="text-2xl">🌿</span> EcoEnergy
+    </h1>
+    <div class="space-x-6 text-sm font-medium">
+      <a href="index.html" class="text-slate-300 hover:text-emerald-300">🏠 Início</a>
+      <a href="calculadora.html" class="text-slate-300 hover:text-emerald-300">⚙️ Calculadora</a>
+      <a href="instrucoes.html" class="text-emerald-300 font-semibold">📘 Instruções</a>
+      <a href="dicas.html" class="text-slate-300 hover:text-emerald-300">💡 Dicas Eco</a>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto p-8 space-y-8">
+    
+    <!-- Header -->
+    <section class="glass p-8 rounded-2xl card-hover text-center">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <span class="text-5xl float-icon">📖</span>
+        <h2 class="text-4xl font-extrabold bg-gradient-to-r from-emerald-300 to-teal-300 bg-clip-text text-transparent">
+          Manual Completo da Calculadora
+        </h2>
+      </div>
+      <p class="text-slate-300 text-lg leading-relaxed max-w-3xl mx-auto">
+        Guia passo a passo para utilizar todas as funcionalidades do <strong>Simulador de Consumo de Energia</strong>.
+        Clique nos tópicos abaixo para expandir e ver instruções detalhadas.
+      </p>
+    </section>
+
+    <!-- Busca -->
+    <div class="search-box glass p-4 rounded-xl card-hover">
+      <div class="relative">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          id="searchInput" 
+          class="search-input" 
+          placeholder="Buscar instrução... (ex: como adicionar aparelho, gerar PDF, exportar CSV)"
+        >
+      </div>
+      <p class="text-xs text-slate-400 mt-2 ml-1">Digite palavras-chave para filtrar os tópicos</p>
+    </div>
+
+    <div id="conteudoInstrucoes">
+
+    <!-- ========================================= -->
+    <!-- CATEGORIA: PRIMEIROS PASSOS -->
+    <!-- ========================================= -->
+    <div class="categoria-titulo">
+      <span>🚀</span> Primeiros Passos
+    </div>
+
+    <details data-keywords="comodo sala quarto cozinha banheiro lavanderia selecionar escolher ambiente trocar">
+      <summary>
+        <span class="icon">🏠</span>
+        <span>Como selecionar um cômodo?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">Para começar a usar a calculadora, você precisa primeiro escolher qual ambiente da casa deseja configurar.</p>
+        
+        <ol class="lista-passos">
+          <li>
+            <strong>Localize os botões de cômodos</strong> no topo da página da Calculadora, logo abaixo do cabeçalho principal
+          </li>
+          <li>
+            <strong>Clique em um dos 5 botões disponíveis:</strong>
+            <div class="flex flex-wrap gap-2 mt-3 mb-3">
+              <span class="botao-exemplo btn-slate">🛋️ Sala</span>
+              <span class="botao-exemplo btn-slate">🛏️ Quartos</span>
+              <span class="botao-exemplo btn-slate">🍳 Cozinha</span>
+              <span class="botao-exemplo btn-slate">🚿 Banheiros</span>
+              <span class="botao-exemplo btn-slate">👕 Lavanderia</span>
+            </div>
+          </li>
+          <li>
+            O botão selecionado ficará <strong class="text-emerald-300">destacado em verde</strong> e o título do painel à esquerda mudará
+          </li>
+          <li>
+            Aparelhos pré-configurados para aquele cômodo aparecerão automaticamente na lista
+          </li>
+        </ol>
+
+        <div class="destaque">
+          <strong>💡 Dica:</strong> Você pode trocar de cômodo a qualquer momento. Seus dados são salvos automaticamente no navegador!
+        </div>
+
+        <div class="destaque-blue">
+          <strong>ℹ️ Importante:</strong> Cada cômodo tem aparelhos pré-configurados diferentes, mas você pode personalizar completamente adicionando ou removendo itens.
+        </div>
+      </div>
+    </details>
+<details data-keywords="tarifa energia eletricidade custo preco real kwh valor conta luz alterar mudar configurar">
+      <summary>
+        <span class="icon">⚡</span>
+        <span>Como ajustar a tarifa de energia?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">A tarifa de energia varia de acordo com sua distribuidora e região. É importante configurá-la corretamente para cálculos precisos.</p>
+        
+        <ol class="lista-passos">
+          <li>
+            No canto <strong>superior direito</strong> da Calculadora, localize o campo:
+            <div class="mt-3 mb-3">
+              <span class="campo-exemplo">💰 Tarifa (R$/kWh)</span>
+            </div>
+          </li>
+          <li>
+            Clique no campo e digite o valor da sua tarifa (ex: <code class="campo-exemplo">0.850</code>)
+          </li>
+          <li>
+            <strong>Como descobrir sua tarifa?</strong>
+            <ul class="list-disc list-inside ml-6 mt-2 space-y-1 text-sm">
+              <li>Consulte sua conta de luz (geralmente aparece discriminado)</li>
+              <li>Ligue para o SAC da sua distribuidora</li>
+              <li>Acesse o site da distribuidora (COPEL, CEMIG, CPFL, Enel, etc.)</li>
+            </ul>
+          </li>
+          <li>
+            Todos os cálculos de custo (R$) serão atualizados automaticamente ao mudar a tarifa
+          </li>
+        </ol>
+
+        <div class="destaque-green">
+          <strong>✅ Valor padrão:</strong> A calculadora inicia com R$ 0,970/kWh (média nacional 2025), mas você deve ajustar para sua realidade.
+        </div>
+
+        <div class="code-block">
+          <strong>Exemplos de tarifas por região (2025):</strong><br>
+          • Sudeste (SP): ~R$ 0,85 - 1,10<br>
+          • Sul (PR/SC/RS): ~R$ 0,75 - 0,95<br>
+          • Nordeste: ~R$ 0,65 - 0,85<br>
+          • Norte/Centro-Oeste: ~R$ 0,70 - 0,90
+        </div>
+      </div>
+    </details>
+
+    <!-- ========================================= -->
+    <!-- CATEGORIA: GERENCIANDO APARELHOS -->
+    <!-- ========================================= -->
+    <div class="categoria-titulo">
+      <span>🔌</span> Gerenciando Aparelhos
+    </div>
+
+    <details data-keywords="importar adicionar preset pre configurado aparelho lista tv geladeira chuveiro ar condicionado">
+      <summary>
+        <span class="icon">➕</span>
+        <span>Como importar aparelhos pré-configurados?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">Cada cômodo possui uma lista de aparelhos típicos já configurados com potências médias. É a forma mais rápida de começar!</p>
+        
+        <ol class="lista-passos">
+          <li>
+            Selecione um cômodo (ex: <strong>Sala</strong>)
+          </li>
+          <li>
+            No painel esquerdo, você verá a seção <strong>"📦 Itens pré-definidos"</strong>
+          </li>
+          <li>
+            Cada aparelho mostra: <code class="campo-exemplo">Nome — Potência em Watts</code>
+            <div class="mt-3 mb-3 text-sm">
+              Exemplo: <span class="text-slate-300">TV LED 55" — 120W</span>
+            </div>
+          </li>
+          <li>
+            Clique no botão <span class="botao-exemplo btn-slate">➕ Importar</span> ao lado do aparelho desejado
+          </li>
+          <li>
+            O aparelho será adicionado automaticamente à <strong>Tabela de Aparelhos</strong> abaixo
+          </li>
+        </ol>
+
+        <div class="destaque">
+          <strong>💡 Vantagem:</strong> Não precisa pesquisar potências! Já vem configurado com valores típicos.
+        </div>
+
+        <div class="destaque-blue">
+          <strong>📋 Aparelhos disponíveis por cômodo:</strong>
+          <div class="space-y-2 mt-3 text-sm">
+            <p><strong>🛋️ Sala:</strong> TV LED 55", Ar-condicionado 12k BTU, Ventilador, Lâmpada LED</p>
+            <p><strong>🛏️ Quarto:</strong> Lâmpada LED, Ventilador, TV 32", Carregador, Computador, Monitor, Impressora</p>
+            <p><strong>🍳 Cozinha:</strong> Geladeira, Micro-ondas, Forno elétrico, Cooktop, Lâmpada LED</p>
+            <p><strong>🚿 Banheiro:</strong> Chuveiro elétrico, Secador de cabelo, Lâmpada LED</p>
+            <p><strong>👕 Lavanderia:</strong> Máquina de lavar, Secadora, Ferro de passar</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details data-keywords="adicionar manual criar novo aparelho personalizado proprio custom">
+      <summary>
+        <span class="icon">✏️</span>
+        <span>Como adicionar um aparelho manualmente?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">Se o aparelho que você quer não está na lista pré-configurada, você pode adicioná-lo manualmente.</p>
+        
+        <ol class="lista-passos">
+          <li>
+            Clique no botão <span class="botao-exemplo btn-indigo">➕ Adicionar manual</span> (abaixo da lista de pré-configurados)
+          </li>
+          <li>
+            Uma nova linha vazia aparecerá na <strong>Tabela de Aparelhos</strong>
+          </li>
+          <li>
+            Preencha os campos conforme necessário (veja próximo tópico para detalhes)
+          </li>
+          <li>
+            O consumo (kWh/mês) será calculado automaticamente conforme você digita
+          </li>
+        </ol>
+
+        <div class="destaque-green">
+          <strong>✅ Quando usar?</strong> Para aparelhos específicos como: ar-condicionado portátil, aquecedor, projetor, frigobar, máquina de café, aspirador, etc.
+        </div>
+      </div>
+    </details>
+
+    <details data-keywords="preencher tabela campos coluna nome potencia watts quantidade horas minutos kwh calcular formula">
+      <summary>
+        <span class="icon">📋</span>
+        <span>Como preencher os campos da tabela?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">A <strong>Tabela de Aparelhos</strong> possui 7 colunas. Você edita as primeiras 5, e a 6ª é calculada automaticamente.</p>
+        
+        <table class="tabela-exemplo">
+          <thead>
+            <tr>
+              <th>Coluna</th>
+              <th>O que é?</th>
+              <th>Exemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>🏷️ Nome</strong></td>
+              <td>Identificação do aparelho (texto livre)</td>
+              <td><code class="campo-exemplo">Geladeira Frost Free</code></td>
+            </tr>
+            <tr>
+              <td><strong>⚡ Potência (W)</strong></td>
+              <td>Consumo em Watts. Veja dicas abaixo</td>
+              <td><code class="campo-exemplo">250</code></td>
+            </tr>
+            <tr>
+              <td><strong>#️⃣ Quantidade</strong></td>
+              <td>Quantos aparelhos iguais você tem</td>
+              <td><code class="campo-exemplo">4</code> (4 lâmpadas)</td>
+            </tr>
+            <tr>
+              <td><strong>🕗 Horas/dia</strong></td>
+              <td>Quantas horas por dia fica ligado (média)</td>
+              <td><code class="campo-exemplo">5</code></td>
+            </tr>
+            <tr>
+              <td><strong>⏳ Minutos/dia</strong></td>
+              <td>Para aparelhos de uso rápido</td>
+              <td><code class="campo-exemplo">15</code> (micro-ondas)</td>
+            </tr>
+            <tr>
+              <td><strong>💚 kWh/mês</strong></td>
+              <td><strong class="text-green-400">Calculado automaticamente!</strong></td>
+              <td><span class="text-green-400">37,50 kWh</span></td>
+            </tr>
+            <tr>
+              <td><strong>🔧 Ações</strong></td>
+              <td>Botão para remover o aparelho</td>
+              <td><span class="botao-exemplo btn-rose">🗑️ Remover</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="destaque mt-6">
+          <strong>❓ Onde encontrar a Potência (W) dos aparelhos?</strong>
+          <ol class="list-decimal list-inside ml-4 mt-2 space-y-2 text-sm">
+            <li><strong>Etiqueta:</strong> Atrás ou embaixo do aparelho (procure por "W", "Watts" ou "Potência")</li>
+            <li><strong>Manual:</strong> Nas especificações técnicas do manual do produto</li>
+            <li><strong>Nota fiscal/Caixa:</strong> Muitas vezes consta nas especificações</li>
+            <li><strong>Google:</strong> Pesquise "modelo do aparelho + consumo watts"</li>
+            <li><strong>Valores médios:</strong> Use tabelas de referência online</li>
+          </ol>
+        </div>
+
+        <div class="code-block mt-4">
+          <strong>🔢 Fórmula do cálculo automático:</strong><br>
+          kWh/mês = (Potência × (Horas + Minutos÷60) × 30 dias × Quantidade) ÷ 1000
+          <br><br>
+          <strong>Exemplo prático:</strong><br>
+          TV de 100W ligada 5h/dia = (100 × 5 × 30 × 1) ÷ 1000 = <strong>15 kWh/mês</strong>
+        </div>
+      </div>
+    </details>
+<details data-keywords="potencia watts referencia tabela valores medios consumo aparelhos eletrodomesticos">
+      <summary>
+        <span class="icon">📊</span>
+        <span>Tabela de referência: Potência média dos aparelhos</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">Use esta tabela como referência quando não souber a potência exata do seu aparelho.</p>
+        
+        <table class="tabela-exemplo">
+          <thead>
+            <tr>
+              <th>Aparelho</th>
+              <th>Potência Média</th>
+              <th>Observações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Lâmpada LED</td>
+              <td>9 - 24W</td>
+              <td>Substitui 60-100W incandescente</td>
+            </tr>
+            <tr>
+              <td>TV LED 32"</td>
+              <td>50 - 80W</td>
+              <td>Modelos mais novos consomem menos</td>
+            </tr>
+            <tr>
+              <td>TV LED 55"</td>
+              <td>100 - 150W</td>
+              <td>Varia conforme resolução (4K+)</td>
+            </tr>
+            <tr>
+              <td>Geladeira Frost Free</td>
+              <td>150 - 300W</td>
+              <td>Consome 24h/dia (use 24h)</td>
+            </tr>
+            <tr>
+              <td>Ar-condicionado 9000 BTU</td>
+              <td>800 - 1000W</td>
+              <td>Inverter consome ~30% menos</td>
+            </tr>
+            <tr>
+              <td>Ar-condicionado 12000 BTU</td>
+              <td>1000 - 1400W</td>
+              <td>Varia conforme eficiência</td>
+            </tr>
+            <tr>
+              <td>Ventilador</td>
+              <td>60 - 120W</td>
+              <td>Depende do tamanho</td>
+            </tr>
+            <tr>
+              <td>Chuveiro elétrico</td>
+              <td>4500 - 6500W</td>
+              <td>Posição "inverno" = máximo</td>
+            </tr>
+            <tr>
+              <td>Micro-ondas</td>
+              <td>1000 - 1500W</td>
+              <td>Uso rápido (minutos/dia)</td>
+            </tr>
+            <tr>
+              <td>Forno elétrico</td>
+              <td>1500 - 2000W</td>
+              <td>Uso médio 1-2h/dia</td>
+            </tr>
+            <tr>
+              <td>Máquina de lavar roupa</td>
+              <td>500 - 1000W</td>
+              <td>Use horas totais do ciclo</td>
+            </tr>
+            <tr>
+              <td>Ferro de passar</td>
+              <td>1000 - 1500W</td>
+              <td>Uso médio 1-2h/semana</td>
+            </tr>
+            <tr>
+              <td>Computador desktop</td>
+              <td>200 - 500W</td>
+              <td>Gamer consome mais (500-800W)</td>
+            </tr>
+            <tr>
+              <td>Notebook</td>
+              <td>50 - 100W</td>
+              <td>Muito mais eficiente que desktop</td>
+            </tr>
+            <tr>
+              <td>Carregador celular</td>
+              <td>5 - 25W</td>
+              <td>Carregamento rápido = maior potência</td>
+            </tr>
+            <tr>
+              <td>Secador de cabelo</td>
+              <td>1200 - 2000W</td>
+              <td>Uso rápido (10-15 min/dia)</td>
+            </tr>
+            <tr>
+              <td>Cafeteira elétrica</td>
+              <td>600 - 1200W</td>
+              <td>Liga apenas alguns minutos</td>
+            </tr>
+            <tr>
+              <td>Liquidificador</td>
+              <td>300 - 600W</td>
+              <td>Uso de poucos minutos</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="destaque-red">
+          <strong>⚠️ Atenção:</strong> Estes são valores médios aproximados. Para cálculos precisos, sempre consulte as especificações do seu aparelho específico.
+        </div>
+      </div>
+    </details>
+
+    <details data-keywords="remover apagar deletar excluir aparelho linha tabela limpar">
+      <summary>
+        <span class="icon">🗑️</span>
+        <span>Como remover aparelhos?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">Existem duas formas de remover aparelhos: individualmente ou todos de uma vez.</p>
+        
+        <div class="space-y-6">
+          <div>
+            <h4 class="text-lg font-semibold text-emerald-300 mb-3">🗑️ Remover um aparelho individual</h4>
+            <ol class="lista-passos">
+              <li>
+                Localize o aparelho na <strong>Tabela de Aparelhos</strong>
+              </li>
+              <li>
+                Na última coluna (🔧 Ações), clique no botão:
+                <div class="mt-2">
+                  <span class="botao-exemplo btn-rose">🗑️ Remover</span>
+                </div>
+              </li>
+              <li>
+                O aparelho será removido imediatamente da tabela
+              </li>
+              <li>
+                Os totais e gráficos serão atualizados automaticamente
+              </li>
+            </ol>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-semibold text-emerald-300 mb-3">🧹 Limpar todos os aparelhos do cômodo</h4>
+            <ol class="lista-passos">
+              <li>
+                Abaixo da lista de aparelhos pré-configurados, clique em:
+                <div class="mt-2">
+                  <span class="botao-exemplo btn-rose">🗑️ Limpar</span>
+                </div>
+              </li>
+              <li>
+                Uma mensagem de confirmação aparecerá perguntando se tem certeza
+              </li>
+              <li>
+                Clique em <strong>"OK"</strong> para confirmar
+              </li>
+              <li>
+                <strong>Todos os aparelhos</strong> do cômodo atual serão removidos
+              </li>
+            </ol>
+
+            <div class="destaque-red mt-4">
+              <strong>⚠️ Cuidado:</strong> Esta ação remove TODOS os aparelhos do cômodo atual de uma vez. Use com cautela!
+            </div>
+          </div>
+        </div>
+
+        <div class="destaque-blue">
+          <strong>💡 Dica:</strong> Se removeu por engano, você pode re-importar os aparelhos pré-configurados ou adicionar manualmente novamente.
+        </div>
+      </div>
+    </details>
+
+    <details data-keywords="salvar guardar dados persistir armazenar localStorage navegador">
+      <summary>
+        <span class="icon">💾</span>
+        <span>Como salvar meus dados?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">Seus dados são salvos automaticamente no navegador, mas você também pode forçar um salvamento manual.</p>
+        
+        <div class="space-y-6">
+          <div>
+            <h4 class="text-lg font-semibold text-emerald-300 mb-3">🔄 Salvamento Automático</h4>
+            <ul class="list-disc list-inside ml-4 space-y-2">
+              <li>Os dados são salvos automaticamente sempre que você <strong>troca de cômodo</strong></li>
+              <li>Utiliza o <strong>localStorage</strong> do seu navegador</li>
+              <li>Funciona mesmo sem conexão à internet</li>
+              <li>Os dados permanecem salvos mesmo se você fechar o navegador</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-semibold text-emerald-300 mb-3">💾 Salvamento Manual</h4>
+            <p class="mb-3">Para garantir que tudo está salvo, clique no botão:</p>
+            <div class="mb-4">
+              <span class="botao-exemplo btn-slate">💾 Salvar</span>
+            </div>
+            <p class="text-sm">Isso força o salvamento imediato dos dados do cômodo atual.</p>
+          </div>
+        </div>
+
+        <div class="destaque-green">
+          <strong>✅ Segurança:</strong> Seus dados ficam salvos apenas no seu navegador. Ninguém mais tem acesso a eles.
+        </div>
+
+        <div class="destaque-red">
+          <strong>⚠️ Importante:</strong> Se você limpar o cache/histórico do navegador ou usar modo anônimo, os dados serão perdidos. Para backup permanente, use a exportação CSV ou PDF (veja tópicos abaixo).
+        </div>
+      </div>
+    </details>
+
+    <!-- ========================================= -->
+    <!-- CATEGORIA: VISUALIZAÇÃO E ANÁLISE -->
+    <!-- ========================================= -->
+    <div class="categoria-titulo">
+      <span>📊</span> Visualização e Análise
+    </div>
+
+    <details data-keywords="resumo ambiente consumo total custo aparelhos horas media painel">
+      <summary>
+        <span class="icon">📈</span>
+        <span>Como interpretar o "Resumo do ambiente"?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">O painel <strong>"Resumo do ambiente"</strong> fica no canto superior direito e mostra estatísticas do cômodo atual.</p>
+        
+        <table class="tabela-exemplo">
+          <thead>
+            <tr>
+              <th>Indicador</th>
+              <th>O que significa?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>⚡ Consumo total</strong></td>
+              <td>
+                Total de kWh consumidos por mês neste cômodo<br>
+                <span class="text-sm text-slate-400">Soma de todos os aparelhos configurados</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>💵 Custo estimado</strong></td>
+              <td>
+                Quanto você paga (em R$) por mês neste cômodo<br>
+                <span class="text-sm text-slate-400">Calculado: Consumo × Tarifa</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>🔌 Aparelhos</strong></td>
+              <td>
+                Quantidade de aparelhos cadastrados<br>
+                <span class="text-sm text-slate-400">Não conta as quantidades, apenas linhas</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>🕗 Horas médias/dia</strong></td>
+              <td>
+                Média de horas de uso por aparelho<br>
+                <span class="text-sm text-slate-400">Útil para ver se o uso está realista</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="destaque">
+          <strong>💡 Dica:</strong> Use estes indicadores para comparar mentalmente diferentes cômodos e identificar quais consomem mais.
+        </div>
+      </div>
+    </details>
+<details data-keywords="grafico pizza barras visualizar comparar aparelhos kwh reais alternar modo">
+      <summary>
+        <span class="icon">📊</span>
+        <span>Como usar os gráficos de Pizza e Barras?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">Os gráficos aparecem na parte inferior da página e ajudam a visualizar o consumo de forma intuitiva.</p>
+        
+        <div class="space-y-6">
+          <div>
+            <h4 class="text-lg font-semibold text-emerald-300 mb-3">🥧 Gráfico de Pizza</h4>
+            <ul class="list-disc list-inside ml-4 space-y-2">
+              <li>Mostra a <strong>proporção percentual</strong> de cada aparelho no consumo total</li>
+              <li>Cores diferentes para cada aparelho</li>
+              <li>Útil para identificar rapidamente qual aparelho "come" mais energia</li>
+              <li>Passe o mouse sobre as fatias para ver valores exatos</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-semibold text-emerald-300 mb-3">📊 Gráfico de Barras</h4>
+            <ul class="list-disc list-inside ml-4 space-y-2">
+              <li>Compara os aparelhos lado a lado em <strong>valores absolutos</strong></li>
+              <li>Facilita comparação direta entre múltiplos aparelhos</li>
+              <li>Quanto maior a barra, maior o consumo</li>
+              <li>Ideal para ver a "distância" entre consumos</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-semibold text-emerald-300 mb-3">🔄 Alternando entre kWh e R$</h4>
+            <p class="mb-3">Acima do gráfico de barras, clique no botão:</p>
+            <div class="mb-4 space-y-2">
+              <span class="botao-exemplo btn-emerald">📊 Modo: kWh</span>
+              <span class="text-slate-400 mx-2">ou</span>
+              <span class="botao-exemplo btn-emerald">💰 Modo: R$</span>
+            </div>
+            <ul class="list-disc list-inside ml-4 space-y-2 text-sm">
+              <li><strong>Modo kWh:</strong> Mostra o consumo em energia elétrica (quilowatt-hora)</li>
+              <li><strong>Modo R$:</strong> Mostra quanto você paga em reais</li>
+              <li>Ambos os gráficos (Pizza e Barras) mudam juntos</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="destaque-green">
+          <strong>✅ Use para:</strong> Tomar decisões inteligentes sobre quais aparelhos substituir, reduzir uso ou otimizar.
+        </div>
+      </div>
+    </details>
+
+    <details data-keywords="relatorio geral casa toda comodos consolidado comparar ambientes top10">
+      <summary>
+        <span class="icon">📑</span>
+        <span>Como acessar o Relatório Geral (toda a casa)?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">O <strong>Relatório Geral</strong> consolida dados de TODOS os cômodos em uma única visualização.</p>
+        
+        <ol class="lista-passos">
+          <li>
+            No topo da página Calculadora, clique no botão:
+            <div class="mt-3 mb-3">
+              <span class="botao-exemplo btn-indigo">📊 Ver Relatório Geral</span>
+            </div>
+          </li>
+          <li>
+            Uma nova tela será exibida com análise completa da casa
+          </li>
+          <li>
+            Para voltar à calculadora, clique em:
+            <div class="mt-3 mb-3">
+              <span class="botao-exemplo btn-slate">⬅️ Voltar</span>
+            </div>
+          </li>
+        </ol>
+
+        <div class="mt-6">
+          <h4 class="text-lg font-semibold text-emerald-300 mb-3">📋 O que o Relatório Geral mostra?</h4>
+          <ul class="list-disc list-inside ml-4 space-y-2">
+            <li><strong>Cards de resumo:</strong> Consumo total, custo total, número de cômodos e total de aparelhos</li>
+            <li><strong>Tabela comparativa:</strong> Consumo e custo de cada cômodo lado a lado</li>
+            <li><strong>Gráficos consolidados:</strong> Pizza e Barras comparando os 5 cômodos</li>
+            <li><strong>Top 10 Aparelhos:</strong> Ranking dos equipamentos que mais consomem em toda a casa</li>
+            <li><strong>Análise percentual:</strong> Quanto cada cômodo representa do total</li>
+          </ul>
+        </div>
+
+        <div class="destaque">
+          <strong>💡 Use para:</strong> Ter uma visão macro do consumo e identificar quais cômodos têm maior impacto na conta de luz.
+        </div>
+
+        <div class="destaque-blue">
+          <strong>📊 Dica estratégica:</strong> O Relatório Geral é ideal para apresentar análises para família/colegas de casa e definir prioridades de economia.
+        </div>
+      </div>
+    </details>
+
+    <!-- ========================================= -->
+    <!-- CATEGORIA: METAS E HISTÓRICO -->
+    <!-- ========================================= -->
+    <div class="categoria-titulo">
+      <span>🎯</span> Metas e Histórico
+    </div>
+
+    <details data-keywords="meta objetivo custo mensal definir economia reduzir gastar menos">
+      <summary>
+        <span class="icon">🎯</span>
+        <span>Como definir uma meta de consumo?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">O sistema de metas ajuda você a acompanhar se está conseguindo reduzir o custo da conta de luz.</p>
+        
+        <ol class="lista-passos">
+          <li>
+            No topo da Calculadora, clique em:
+            <div class="mt-3 mb-3">
+              <span class="botao-exemplo btn-eco">🎯 Definir Meta</span>
+            </div>
+          </li>
+          <li>
+            Um modal será aberto mostrando seu <strong>custo atual</strong>
+          </li>
+          <li>
+            Digite o valor da sua meta em reais (ex: <code class="campo-exemplo">300.00</code>)
+          </li>
+          <li>
+            Clique em <span class="botao-exemplo btn-emerald">🎯 Salvar Meta</span>
+          </li>
+        </ol>
+
+        <div class="mt-6">
+          <h4 class="text-lg font-semibold text-emerald-300 mb-3">📊 Como a meta é exibida?</h4>
+          <p class="mb-3">Após definir, um card aparecerá mostrando:</p>
+          <ul class="list-disc list-inside ml-4 space-y-2 text-sm">
+            <li><strong>Meta:</strong> Valor que você quer atingir</li>
+            <li><strong>Atual:</strong> Quanto está gastando agora</li>
+            <li><strong>Diferença:</strong> Quanto falta ou quanto passou</li>
+            <li><strong>Barra de progresso:</strong> Visual do quão perto está da meta</li>
+            <li><strong>Status:</strong> Mensagem indicando se está dentro ou acima da meta</li>
+          </ul>
+        </div>
+
+        <div class="destaque-green">
+          <strong>✅ Dica:</strong> Uma redução de 15-20% já é um ótimo resultado! Não seja muito ambicioso de início.
+        </div>
+
+        <div class="destaque">
+          <strong>💡 Exemplo prático:</strong> Se sua conta atual é R$ 450, uma meta razoável seria R$ 360 (redução de 20%).
+        </div>
+      </div>
+    </details>
+
+    <details data-keywords="historico mensal evolucao acompanhar progresso tempo snapshot salvar consumo">
+      <summary>
+        <span class="icon">📅</span>
+        <span>Como usar o Histórico Mensal?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">O histórico permite salvar "snapshots" mensais do seu consumo para acompanhar a evolução ao longo do tempo.</p>
+        
+        <ol class="lista-passos">
+          <li>
+            No topo da página (Calculadora ou Relatório Geral), clique em:
+            <div class="mt-3 mb-3">
+              <span class="botao-exemplo btn-indigo">📅 Histórico</span>
+            </div>
+          </li>
+          <li>
+            Um modal será aberto mostrando todos os snapshots salvos
+          </li>
+          <li>
+            Para salvar o consumo atual, clique em:
+            <div class="mt-3 mb-3">
+              <span class="botao-exemplo btn-emerald">📸 Salvar Consumo</span>
+            </div>
+          </li>
+          <li>
+            O snapshot será adicionado à lista com a data atual
+          </li>
+        </ol>
+
+        <div class="mt-6">
+          <h4 class="text-lg font-semibold text-emerald-300 mb-3">📊 O que cada snapshot mostra?</h4>
+          <ul class="list-disc list-inside ml-4 space-y-2">
+            <li><strong>Data:</strong> Mês/ano do snapshot (ex: "novembro de 2025")</li>
+            <li><strong>Consumo:</strong> Total de kWh da casa naquele momento</li>
+            <li><strong>Custo:</strong> Valor total em reais</li>
+            <li><strong>Tarifa:</strong> Qual tarifa foi usada no cálculo</li>
+          </ul>
+        </div>
+
+        <div class="mt-6">
+          <h4 class="text-lg font-semibold text-emerald-300 mb-3">📈 Análise de Tendência</h4>
+          <p class="mb-3">Quando você tem 2 ou mais snapshots, o sistema mostra automaticamente:</p>
+          <ul class="list-disc list-inside ml-4 space-y-2 text-sm">
+            <li>Diferença entre os dois últimos meses</li>
+            <li>Percentual de aumento ou redução</li>
+            <li>Indicação visual se melhorou (✅ verde) ou piorou (⚠️ vermelho)</li>
+          </ul>
+        </div>
+
+        <div class="destaque">
+          <strong>💡 Dica de uso:</strong> Salve um snapshot no início de cada mês para acompanhar sua evolução. Ideal fazer isso sempre no mesmo dia (ex: todo dia 1º).
+        </div>
+
+        <div class="destaque-blue">
+          <strong>🗑️ Remover snapshot:</strong> Clique no botão "🗑️" ao lado de qualquer snapshot para removê-lo do histórico.
+        </div>
+      </div>
+    </details>
+
+    <!-- ========================================= -->
+    <!-- CATEGORIA: EXPORTAÇÃO -->
+    <!-- ========================================= -->
+    <div class="categoria-titulo">
+      <span>📥</span> Exportação e Backup
+    </div>
+
+    <details data-keywords="csv exportar planilha excel google sheets salvar backup download">
+      <summary>
+        <span class="icon">📊</span>
+        <span>Como exportar para CSV (planilha)?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">Você pode exportar os dados em formato CSV para abrir no Excel, Google Sheets ou LibreOffice Calc.</p>
+        
+        <div class="space-y-6">
+          <div>
+            <h4 class="text-lg font-semibold text-emerald-300 mb-3">📊 CSV do Cômodo Individual</h4>
+            <ol class="lista-passos">
+              <li>
+                Na página da Calculadora, selecione o cômodo desejado
+              </li>
+              <li>
+                Acima da tabela de aparelhos, clique em:
+                <div class="mt-3 mb-3">
+                  <span class="botao-exemplo btn-slate">📥 Exportar CSV</span>
+                </div>
+              </li>
+              <li>
+                Um arquivo será baixado automaticamente
+              </li>
+              <li>
+                Abra com Excel, Google Sheets ou qualquer editor de planilhas
+              </li>
+            </ol>
+
+            <div class="destaque-blue mt-4">
+              <strong>📋 O CSV contém:</strong>
+              <ul class="list-disc list-inside ml-4 mt-2 text-sm">
+                <li>Cabeçalho com informações do relatório (cômodo, data, tarifa)</li>
+                <li>Tabela com todos os aparelhos e seus dados</li>
+                <li>Totais calculados (consumo e custo)</li>
+                <li>Estatísticas adicionais (média de horas, potência total)</li>
+                <li>Projeção anual</li>
+                <li>Identificação do aparelho de maior consumo</li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-semibold text-emerald-300 mb-3">📊 CSV Completo (Toda a Casa)</h4>
+            <ol class="lista-passos">
+              <li>
+                Acesse o <strong>Relatório Geral</strong> (veja tópico anterior)
+              </li>
+              <li>
+                Na parte inferior, clique em:
+                <div class="mt-3 mb-3">
+                  <span class="botao-exemplo btn-eco">📥 Exportar CSV Detalhado</span>
+                </div>
+              </li>
+              <li>
+                Um arquivo completo será baixado
+              </li>
+            </ol>
+
+            <div class="destaque-blue mt-4">
+              <strong>📋 O CSV completo contém:</strong>
+              <ul class="list-disc list-inside ml-4 mt-2 text-sm">
+                <li>Resumo geral consolidado da casa toda</li>
+                <li>Comparativo entre todos os cômodos</li>
+                <li>Detalhamento aparelho por aparelho de cada cômodo</li>
+                <li>Top 10 aparelhos com maior consumo</li>
+                <li>Análise e recomendações personalizadas</li>
+                <li>Projeção anual completa</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="destaque-green">
+          <strong>✅ Use para:</strong> Fazer backup dos dados, análises customizadas, compartilhar com outras pessoas, ou criar seus próprios gráficos.
+        </div>
+      </div>
+    </details>
+<details data-keywords="pdf gerar relatorio executivo profissional imprimir download salvar documento">
+      <summary>
+        <span class="icon">📄</span>
+        <span>Como gerar PDF Executivo?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">O PDF Executivo é um relatório profissional completo com análises, gráficos e recomendações.</p>
+        
+        <ol class="lista-passos">
+          <li>
+            No canto superior direito da Calculadora ou na parte inferior do Relatório Geral, clique em:
+            <div class="mt-3 mb-3 flex flex-wrap gap-2">
+              <span class="botao-exemplo btn-emerald">📄 Gerar PDF</span>
+              <span class="text-slate-400">ou</span>
+              <span class="botao-exemplo btn-emerald">📄 Gerar PDF Executivo</span>
+            </div>
+          </li>
+          <li>
+            O sistema processará todos os dados (pode levar alguns segundos)
+          </li>
+          <li>
+            Um arquivo PDF será baixado automaticamente
+          </li>
+          <li>
+            Abra com qualquer leitor de PDF (Adobe, navegador, etc.)
+          </li>
+        </ol>
+
+        <div class="mt-6">
+          <h4 class="text-lg font-semibold text-emerald-300 mb-3">📋 Estrutura do PDF (4 páginas)</h4>
+          
+          <div class="space-y-4 text-sm">
+            <div class="bg-slate-800/40 p-4 rounded-lg border border-emerald-500/20">
+              <strong class="text-emerald-300">📄 Página 1: Capa Executiva</strong>
+              <ul class="list-disc list-inside ml-4 mt-2">
+                <li>Título profissional</li>
+                <li>Data de emissão</li>
+                <li>Período de análise</li>
+                <li>Branding (Eletromagnéticos)</li>
+              </ul>
+            </div>
+
+            <div class="bg-slate-800/40 p-4 rounded-lg border border-emerald-500/20">
+              <strong class="text-emerald-300">📄 Página 2: Sumário Executivo</strong>
+              <ul class="list-disc list-inside ml-4 mt-2">
+                <li>Principais conclusões</li>
+                <li>4 indicadores-chave (KPIs): Consumo, Custo, Ambientes, Aparelhos</li>
+                <li>Pontos de atenção identificados</li>
+                <li>Projeção anual (consumo, custo, média diária)</li>
+              </ul>
+            </div>
+
+            <div class="bg-slate-800/40 p-4 rounded-lg border border-emerald-500/20">
+              <strong class="text-emerald-300">📄 Página 3: Análise por Cômodo</strong>
+              <ul class="list-disc list-inside ml-4 mt-2">
+                <li>Tabela detalhada de todos os cômodos</li>
+                <li>Ranking visual de consumo</li>
+                <li>Gráficos comparativos</li>
+                <li>Oportunidades de economia identificadas</li>
+              </ul>
+            </div>
+
+            <div class="bg-slate-800/40 p-4 rounded-lg border border-emerald-500/20">
+              <strong class="text-emerald-300">📄 Página 4: Top 10 e Conclusão</strong>
+              <ul class="list-disc list-inside ml-4 mt-2">
+                <li>Ranking dos 10 aparelhos que mais consomem</li>
+                <li>Análise específica do Top 3</li>
+                <li>Recomendações personalizadas</li>
+                <li>Conclusão com próximos passos</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="destaque-green mt-6">
+          <strong>✅ Use para:</strong> Apresentações, reuniões familiares, backup histórico mensal, ou solicitar análise profissional de um eletricista.
+        </div>
+
+        <div class="destaque">
+          <strong>💡 Dica:</strong> Gere um PDF por mês e compare a evolução ao longo do tempo. Assim você documenta suas melhorias!
+        </div>
+      </div>
+    </details>
+
+    <!-- ========================================= -->
+    <!-- CATEGORIA: DICAS E TRUQUES -->
+    <!-- ========================================= -->
+    <div class="categoria-titulo">
+      <span>💡</span> Dicas e Truques
+    </div>
+
+    <details data-keywords="dicas truques boas praticas usar melhor aproveitar otimizar">
+      <summary>
+        <span class="icon">🎓</span>
+        <span>Melhores práticas para usar a calculadora</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <h4 class="text-lg font-semibold text-emerald-300 mb-4">✨ Dicas para resultados mais precisos</h4>
+        
+        <div class="space-y-4">
+          <div class="destaque-green">
+            <strong>1️⃣ Seja realista nas estimativas de tempo</strong>
+            <p class="mt-2 text-sm">Não estime "de cabeça". Anote durante uma semana quanto tempo realmente usa cada aparelho e tire a média. É comum superestimar ou subestimar significativamente.</p>
+          </div>
+
+          <div class="destaque-green">
+            <strong>2️⃣ Configure todos os cômodos</strong>
+            <p class="mt-2 text-sm">Preencha dados de todos os 5 ambientes para ter uma visão completa. Só assim o Relatório Geral terá valor real.</p>
+          </div>
+
+          <div class="destaque-green">
+            <strong>3️⃣ Use valores exatos de potência sempre que possível</strong>
+            <p class="mt-2 text-sm">Consulte manuais, etiquetas ou sites dos fabricantes. Valores genéricos são bons para estimativa inicial, mas valores reais são muito mais precisos.</p>
+          </div>
+
+          <div class="destaque-green">
+            <strong>4️⃣ Considere standby e consumo fantasma</strong>
+            <p class="mt-2 text-sm">Aparelhos em standby (modo de espera) também consomem! TVs, computadores, micro-ondas com relógio, carregadores na tomada... Considere 1-2W por aparelho em standby 24h/dia.</p>
+          </div>
+
+          <div class="destaque-green">
+            <strong>5️⃣ Atualize a tarifa periodicamente</strong>
+            <p class="mt-2 text-sm">As tarifas de energia mudam com bandeiras tarifárias e reajustes anuais. Atualize pelo menos a cada 3 meses para cálculos corretos.</p>
+          </div>
+
+          <div class="destaque-green">
+            <strong>6️⃣ Salve snapshots mensalmente</strong>
+            <p class="mt-2 text-sm">Use o Histórico Mensal! Salve um snapshot no início de cada mês (sempre no mesmo dia). Assim você acompanha sua evolução com dados concretos.</p>
+          </div>
+
+          <div class="destaque-green">
+            <strong>7️⃣ Use a meta como motivação</strong>
+            <p class="mt-2 text-sm">Defina uma meta realista (redução de 10-20%) e acompanhe. A visualização do progresso é um excelente motivador para manter bons hábitos!</p>
+          </div>
+
+          <div class="destaque-green">
+            <strong>8️⃣ Compare com a conta de luz real</strong>
+            <p class="mt-2 text-sm">Após configurar tudo, compare o resultado da calculadora com sua conta de luz real. Se houver muita diferença (>20%), revise seus dados.</p>
+          </div>
+
+          <div class="destaque-green">
+            <strong>9️⃣ Faça backup regularmente</strong>
+            <p class="mt-2 text-sm">Exporte CSV ou PDF mensalmente. Se você limpar o cache do navegador ou trocar de dispositivo, terá seus dados preservados.</p>
+          </div>
+
+          <div class="destaque-green">
+            <strong>🔟 Use os gráficos para decisões</strong>
+            <p class="mt-2 text-sm">Os gráficos não são só bonitos - use-os! Identifique os "vilões" e foque neles. É mais eficiente reduzir 30% de um grande consumidor do que 100% de vários pequenos.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details data-keywords="erros problemas comuns troubleshooting solucao ajuda bug nao funciona">
+      <summary>
+        <span class="icon">🔧</span>
+        <span>Solução de problemas comuns</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <h4 class="text-lg font-semibold text-emerald-300 mb-4">🚨 Problemas e Soluções</h4>
+        
+        <div class="space-y-4">
+          <div class="bg-slate-800/40 p-4 rounded-lg border border-red-500/30">
+            <strong class="text-red-400">❌ Meus dados sumiram!</strong>
+            <div class="mt-3 text-sm space-y-2">
+              <p><strong>Possíveis causas:</strong></p>
+              <ul class="list-disc list-inside ml-4">
+                <li>Limpou o cache/histórico do navegador</li>
+                <li>Usou modo anônimo/privado</li>
+                <li>Trocou de navegador ou dispositivo</li>
+              </ul>
+              <p class="mt-3"><strong>Solução:</strong></p>
+              <ul class="list-disc list-inside ml-4">
+                <li>✅ Use sempre o mesmo navegador e dispositivo</li>
+                <li>✅ Exporte CSV/PDF regularmente para backup</li>
+                <li>✅ Evite limpar dados do site especificamente</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-slate-800/40 p-4 rounded-lg border border-red-500/30">
+            <strong class="text-red-400">❌ Os cálculos não batem com minha conta de luz</strong>
+            <div class="mt-3 text-sm space-y-2">
+              <p><strong>Possíveis causas:</strong></p>
+              <ul class="list-disc list-inside ml-4">
+                <li>Tarifa configurada incorreta (não considerou bandeiras)</li>
+                <li>Tempo de uso estimado diferente do real</li>
+                <li>Aparelhos não cadastrados (ex: bomba d'água, portão eletrônico)</li>
+                <li>Consumo fantasma (standby) não contabilizado</li>
+              </ul>
+              <p class="mt-3"><strong>Solução:</strong></p>
+              <ul class="list-disc list-inside ml-4">
+                <li>✅ Verifique a tarifa na sua conta (pode ter impostos inclusos)</li>
+                <li>✅ Anote o uso real dos aparelhos por uma semana</li>
+                <li>✅ Adicione TODOS os aparelhos da casa</li>
+                <li>✅ Considere 24h/dia para geladeira, freezer, roteador</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-slate-800/40 p-4 rounded-lg border border-red-500/30">
+            <strong class="text-red-400">❌ O PDF não está gerando</strong>
+            <div class="mt-3 text-sm space-y-2">
+              <p><strong>Possíveis causas:</strong></p>
+              <ul class="list-disc list-inside ml-4">
+                <li>Navegador bloqueando downloads</li>
+                <li>Muitos dados para processar</li>
+                <li>Erro no JavaScript</li>
+              </ul>
+              <p class="mt-3"><strong>Solução:</strong></p>
+              <ul class="list-disc list-inside ml-4">
+                <li>✅ Permita downloads no navegador</li>
+                <li>✅ Tente com menos aparelhos primeiro</li>
+                <li>✅ Use Chrome ou Firefox atualizados</li>
+                <li>✅ Recarregue a página (F5) e tente novamente</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-slate-800/40 p-4 rounded-lg border border-red-500/30">
+            <strong class="text-red-400">❌ Os gráficos não aparecem</strong>
+            <div class="mt-3 text-sm space-y-2">
+              <p><strong>Possíveis causas:</strong></p>
+              <ul class="list-disc list-inside ml-4">
+                <li>Nenhum aparelho cadastrado</li>
+                <li>Biblioteca Chart.js não carregou</li>
+                <li>Bloqueador de scripts ativo</li>
+              </ul>
+              <p class="mt-3"><strong>Solução:</strong></p>
+              <ul class="list-disc list-inside ml-4">
+                <li>✅ Adicione pelo menos um aparelho</li>
+                <li>✅ Verifique sua conexão com internet</li>
+                <li>✅ Desative bloqueadores de anúncios para este site</li>
+                <li>✅ Recarregue a página completamente</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-slate-800/40 p-4 rounded-lg border border-red-500/30">
+            <strong class="text-red-400">❌ Não consigo editar os campos da tabela</strong>
+            <div class="mt-3 text-sm space-y-2">
+              <p><strong>Possíveis causas:</strong></p>
+              <ul class="list-disc list-inside ml-4">
+                <li>Página não carregou completamente</li>
+                <li>Conflito de extensões do navegador</li>
+              </ul>
+              <p class="mt-3"><strong>Solução:</strong></p>
+              <ul class="list-disc list-inside ml-4">
+                <li>✅ Clique diretamente nos campos (não na linha)</li>
+                <li>✅ Recarregue a página (Ctrl+F5)</li>
+                <li>✅ Teste em modo anônimo do navegador</li>
+                <li>✅ Tente outro navegador</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="destaque-blue mt-6">
+          <strong>💡 Ainda com problemas?</strong> Verifique se seu navegador está atualizado. A calculadora funciona melhor em Chrome, Firefox, Edge e Safari atualizados.
+        </div>
+      </div>
+    </details>
+<details data-keywords="geladeira sempre ligada 24 horas continuo refrigerador freezer consumo constante">
+      <summary>
+        <span class="icon">🧊</span>
+        <span>Como configurar aparelhos que ficam sempre ligados?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">Alguns aparelhos funcionam 24 horas por dia, 7 dias por semana. É importante configurá-los corretamente.</p>
+        
+        <h4 class="text-lg font-semibold text-emerald-300 mb-3">❄️ Aparelhos de funcionamento contínuo</h4>
+        
+        <table class="tabela-exemplo">
+          <thead>
+            <tr>
+              <th>Aparelho</th>
+              <th>Horas/dia</th>
+              <th>Observação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Geladeira/Freezer</td>
+              <td><code class="campo-exemplo">24</code></td>
+              <td>Compressor liga/desliga, mas considere 24h</td>
+            </tr>
+            <tr>
+              <td>Roteador Wi-Fi</td>
+              <td><code class="campo-exemplo">24</code></td>
+              <td>Fica ligado 24h (baixo consumo ~10W)</td>
+            </tr>
+            <tr>
+              <td>DVR/Câmeras de segurança</td>
+              <td><code class="campo-exemplo">24</code></td>
+              <td>Sistema de segurança sempre ativo</td>
+            </tr>
+            <tr>
+              <td>Aquário com bomba/aquecedor</td>
+              <td><code class="campo-exemplo">24</code></td>
+              <td>Equipamentos ficam sempre ligados</td>
+            </tr>
+            <tr>
+              <td>Centrais de alarme</td>
+              <td><code class="campo-exemplo">24</code></td>
+              <td>Precisa estar sempre ativo</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="destaque mt-6">
+          <strong>💡 Exemplo: Configurando uma geladeira</strong>
+          <div class="mt-3 space-y-2 text-sm">
+            <p><strong>Nome:</strong> <code class="campo-exemplo">Geladeira Frost Free</code></p>
+            <p><strong>Potência:</strong> <code class="campo-exemplo">250</code> W (veja manual ou etiqueta)</p>
+            <p><strong>Quantidade:</strong> <code class="campo-exemplo">1</code></p>
+            <p><strong>Horas/dia:</strong> <code class="campo-exemplo">24</code></p>
+            <p><strong>Minutos/dia:</strong> <code class="campo-exemplo">0</code></p>
+            <p><strong>Resultado:</strong> <span class="text-green-400">~180 kWh/mês</span> (um dos maiores consumos!)</p>
+          </div>
+        </div>
+
+        <div class="destaque-blue mt-4">
+          <strong>⚡ Nota sobre ciclos de compressor:</strong> Geladeiras não ficam com o compressor ligado 24h direto, mas use 24h no cálculo. A potência indicada já considera o ciclo médio de funcionamento.
+        </div>
+
+        <div class="destaque-green mt-4">
+          <strong>✅ Dica de economia:</strong> Geladeiras antigas (mais de 10 anos) consomem até 2x mais que modelos novos com selo Procel A. Vale considerar a troca!
+        </div>
+      </div>
+    </details>
+
+    <details data-keywords="microondas minutos rapido pouco tempo segundos uso curto">
+      <summary>
+        <span class="icon">⏱️</span>
+        <span>Como configurar aparelhos de uso rápido (minutos)?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">Muitos aparelhos são usados por apenas alguns minutos por dia. Use a coluna <strong>"⏳ Minutos/dia"</strong> para eles.</p>
+        
+        <h4 class="text-lg font-semibold text-emerald-300 mb-3">⚡ Aparelhos de uso rápido típicos</h4>
+        
+        <table class="tabela-exemplo">
+          <thead>
+            <tr>
+              <th>Aparelho</th>
+              <th>Uso Típico</th>
+              <th>Configure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Micro-ondas</td>
+              <td>3-4 vezes/dia, 3 min cada</td>
+              <td>Horas: <code class="campo-exemplo">0</code> | Minutos: <code class="campo-exemplo">12</code></td>
+            </tr>
+            <tr>
+              <td>Secador de cabelo</td>
+              <td>1x/dia, 10 minutos</td>
+              <td>Horas: <code class="campo-exemplo">0</code> | Minutos: <code class="campo-exemplo">10</code></td>
+            </tr>
+            <tr>
+              <td>Liquidificador</td>
+              <td>2x/dia, 2 min cada</td>
+              <td>Horas: <code class="campo-exemplo">0</code> | Minutos: <code class="campo-exemplo">4</code></td>
+            </tr>
+            <tr>
+              <td>Batedeira</td>
+              <td>3x/semana, 10 min</td>
+              <td>Horas: <code class="campo-exemplo">0</code> | Minutos: <code class="campo-exemplo">4</code> (média diária)</td>
+            </tr>
+            <tr>
+              <td>Aspirador de pó</td>
+              <td>2x/semana, 30 min</td>
+              <td>Horas: <code class="campo-exemplo">0</code> | Minutos: <code class="campo-exemplo">9</code> (média diária)</td>
+            </tr>
+            <tr>
+              <td>Cafeteira elétrica</td>
+              <td>2x/dia, 5 min cada</td>
+              <td>Horas: <code class="campo-exemplo">0</code> | Minutos: <code class="campo-exemplo">10</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="destaque mt-6">
+          <strong>💡 Como calcular minutos médios diários:</strong>
+          <div class="mt-3 text-sm">
+            <p class="mb-2">Se usa o aparelho apenas alguns dias por semana, calcule a média diária:</p>
+            <div class="code-block">
+              Minutos/dia = (Minutos por uso × Usos por semana) ÷ 7
+              <br><br>
+              <strong>Exemplo: Aspirador</strong><br>
+              Uso: 30 minutos, 2x por semana<br>
+              Cálculo: (30 × 2) ÷ 7 = 8,5 minutos/dia<br>
+              Configure: <code class="campo-exemplo">9</code> minutos/dia (arredonde)
+            </div>
+          </div>
+        </div>
+
+        <div class="destaque-blue mt-4">
+          <strong>🔢 Pode misturar horas e minutos!</strong> Se um aparelho é usado 2h30min por dia, configure: Horas = <code class="campo-exemplo">2</code> e Minutos = <code class="campo-exemplo">30</code>
+        </div>
+
+        <div class="destaque-green mt-4">
+          <strong>✅ Dica:</strong> Para aparelhos de alto consumo usados poucos minutos (como micro-ondas de 1500W por 12min/dia), o impacto ainda pode ser significativo! Não subestime.
+        </div>
+      </div>
+    </details>
+
+    <!-- ========================================= -->
+    <!-- CATEGORIA: PERGUNTAS FREQUENTES -->
+    <!-- ========================================= -->
+    <div class="categoria-titulo">
+      <span>❓</span> Perguntas Frequentes (FAQ)
+    </div>
+
+    <details data-keywords="kwh kilowatt hora energia unidade medida consumo eletricidade">
+      <summary>
+        <span class="icon">⚡</span>
+        <span>O que significa kWh?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4"><strong>kWh</strong> significa <strong>quilowatt-hora</strong> e é a unidade de medida de energia elétrica.</p>
+        
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-lg font-semibold text-emerald-300 mb-2">🔍 Entendendo o kWh</h4>
+            <ul class="list-disc list-inside ml-4 space-y-2 text-sm">
+              <li><strong>1 kWh</strong> = 1000 Watts consumidos durante 1 hora</li>
+              <li>É como o "litro de gasolina" da eletricidade - o que você paga na conta</li>
+              <li>Sua conta de luz mostra o total de kWh consumidos no mês</li>
+              <li>O preço é cobrado por kWh (ex: R$ 0,85/kWh)</li>
+            </ul>
+          </div>
+
+          <div class="code-block mt-4">
+            <strong>Exemplos práticos:</strong><br><br>
+            
+            • Lâmpada de 100W ligada 10h = 1 kWh<br>
+            &nbsp;&nbsp;(100W × 10h = 1000Wh = 1kWh)<br><br>
+            
+            • TV de 120W ligada 5h/dia por 30 dias = 18 kWh/mês<br>
+            &nbsp;&nbsp;(120W × 5h × 30 dias = 18.000Wh = 18kWh)<br><br>
+            
+            • Chuveiro de 5500W usado 20min/dia por 30 dias = 55 kWh/mês<br>
+            &nbsp;&nbsp;(5500W × 0,33h × 30 dias = 54.450Wh = 55kWh)
+          </div>
+
+          <div class="destaque mt-4">
+            <strong>💰 Quanto custa 1 kWh?</strong> No Brasil (2025), o preço médio é R$ 0,80 a R$ 1,20 por kWh, dependendo da região e bandeira tarifária. Veja sua conta de luz!
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details data-keywords="watts potencia diferenca kwh consumo energia eletrica">
+      <summary>
+        <span class="icon">⚡</span>
+        <span>Qual a diferença entre Watts (W) e kWh?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">Essa é uma dúvida muito comum! Veja a diferença:</p>
+        
+        <table class="tabela-exemplo">
+          <thead>
+            <tr>
+              <th>Característica</th>
+              <th>Watts (W)</th>
+              <th>kWh</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>O que é?</strong></td>
+              <td>Potência (velocidade de consumo)</td>
+              <td>Energia total consumida</td>
+            </tr>
+            <tr>
+              <td><strong>Analogia</strong></td>
+              <td>Velocidade do carro (km/h)</td>
+              <td>Distância percorrida (km)</td>
+            </tr>
+            <tr>
+              <td><strong>Onde aparece?</strong></td>
+              <td>Etiqueta do aparelho</td>
+              <td>Conta de luz</td>
+            </tr>
+            <tr>
+              <td><strong>É fixo?</strong></td>
+              <td>Sim (característico do aparelho)</td>
+              <td>Não (depende do tempo de uso)</td>
+            </tr>
+            <tr>
+              <td><strong>Você paga por?</strong></td>
+              <td>Não</td>
+              <td>Sim! (R$/kWh)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="code-block mt-6">
+          <strong>🔢 A fórmula que conecta os dois:</strong><br><br>
+          
+          kWh = (Watts × Horas de uso) ÷ 1000<br><br>
+          
+          <strong>Exemplo prático:</strong><br>
+          • Aparelho: Ar-condicionado de 1200W<br>
+          • Uso: 8 horas por dia<br>
+          • Cálculo: (1200 × 8) ÷ 1000 = 9,6 kWh/dia<br>
+          • Em 30 dias: 9,6 × 30 = 288 kWh/mês<br>
+          • Custo (R$0,90/kWh): 288 × 0,90 = R$ 259,20/mês
+        </div>
+
+        <div class="destaque-green mt-4">
+          <strong>✅ Resumo simples:</strong> Watts é o "tamanho do motor", kWh é "quanto rodou". Você paga pelo kWh (quanto rodou), não pelo tamanho do motor!
+        </div>
+      </div>
+    </details>
+<details data-keywords="dados seguros privacidade armazenamento servidor nuvem internet">
+      <summary>
+        <span class="icon">🔒</span>
+        <span>Meus dados são seguros? Onde são armazenados?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">Sua privacidade e segurança são prioridades! Veja como funciona:</p>
+        
+        <div class="space-y-4">
+          <div class="destaque-green">
+            <strong>✅ 100% Local - Nada vai para internet</strong>
+            <ul class="list-disc list-inside ml-4 mt-2 space-y-1 text-sm">
+              <li>Todos os dados ficam salvos <strong>apenas no seu navegador</strong></li>
+              <li>Utilizamos <strong>localStorage</strong> (armazenamento local do browser)</li>
+              <li>Nenhuma informação é enviada para servidores ou nuvem</li>
+              <li>Nenhum cadastro ou login necessário</li>
+              <li>Nenhum cookie de rastreamento</li>
+            </ul>
+          </div>
+
+          <div class="destaque-blue">
+            <strong>🔍 O que isso significa na prática?</strong>
+            <ul class="list-disc list-inside ml-4 mt-2 space-y-1 text-sm">
+              <li>Seus dados NÃO são vistos por ninguém (nem pelos desenvolvedores)</li>
+              <li>Funciona 100% offline (depois do carregamento inicial)</li>
+              <li>Não há risco de vazamento de dados</li>
+              <li>Seus hábitos de consumo permanecem privados</li>
+            </ul>
+          </div>
+
+          <div class="destaque">
+            <strong>💾 Como funciona o localStorage?</strong>
+            <p class="mt-2 text-sm">É uma área de armazenamento que cada site tem no SEU navegador, como uma "gaveta particular". Só aquele site consegue acessar sua própria gaveta, e só no seu computador.</p>
+          </div>
+
+          <div class="destaque-red">
+            <strong>⚠️ Limitações do armazenamento local:</strong>
+            <ul class="list-disc list-inside ml-4 mt-2 space-y-1 text-sm">
+              <li>Se limpar o cache do navegador, os dados serão apagados</li>
+              <li>Dados NÃO são sincronizados entre dispositivos</li>
+              <li>Cada navegador tem seu próprio armazenamento (Chrome ≠ Firefox)</li>
+              <li>Modo anônimo/privado NÃO salva dados</li>
+            </ul>
+            <p class="mt-3 text-sm"><strong>💡 Solução:</strong> Exporte CSV ou PDF regularmente para backup!</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details data-keywords="celular mobile tablet responsivo funciona smartphone android iphone">
+      <summary>
+        <span class="icon">📱</span>
+        <span>Posso usar no celular/tablet?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4"><strong>Sim! A calculadora é totalmente responsiva</strong> e funciona perfeitamente em smartphones e tablets.</p>
+        
+        <div class="space-y-4">
+          <div class="destaque-green">
+            <strong>✅ Funciona em:</strong>
+            <ul class="list-disc list-inside ml-4 mt-2 space-y-1">
+              <li>📱 Smartphones (Android e iPhone)</li>
+              <li>📱 Tablets (Android e iPad)</li>
+              <li>💻 Notebooks e desktops</li>
+              <li>🖥️ Qualquer tela, de 320px a 4K+</li>
+            </ul>
+          </div>
+
+          <div class="destaque-blue">
+            <strong>📱 Otimizações mobile:</strong>
+            <ul class="list-disc list-inside ml-4 mt-2 space-y-1 text-sm">
+              <li>Botões grandes, fáceis de tocar</li>
+              <li>Tabelas rolam horizontalmente (deslize)</li>
+              <li>Modais ajustados para telas pequenas</li>
+              <li>Gráficos redimensionados automaticamente</li>
+              <li>Campos de formulário amigáveis ao toque</li>
+            </ul>
+          </div>
+
+          <div class="destaque">
+            <strong>💡 Dicas para uso mobile:</strong>
+            <ul class="list-disc list-inside ml-4 mt-2 space-y-1 text-sm">
+              <li>Gire para horizontal na página de gráficos (melhor visualização)</li>
+              <li>Use zoom com dois dedos se precisar ver detalhes</li>
+              <li>Tabelas grandes: deslize para os lados para ver todas as colunas</li>
+              <li>Para editar campos, toque diretamente no campo (não na linha)</li>
+            </ul>
+          </div>
+
+          <div class="destaque-green">
+            <strong>✅ Testado nos navegadores:</strong> Chrome (Android/iOS), Safari (iOS), Firefox, Edge, Samsung Internet
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details data-keywords="comparar conta luz real diferenca estimativa precisao conferir verificar">
+      <summary>
+        <span class="icon">📊</span>
+        <span>Por que o resultado difere da minha conta de luz real?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">É normal haver diferenças entre a calculadora e a conta real. Veja os principais motivos:</p>
+        
+        <div class="space-y-4">
+          <h4 class="text-lg font-semibold text-emerald-300 mb-3">🔍 Razões comuns para diferenças:</h4>
+          
+          <div class="bg-slate-800/40 p-4 rounded-lg border border-emerald-500/20">
+            <strong class="text-emerald-300">1. Bandeiras tarifárias não consideradas</strong>
+            <p class="text-sm mt-2">A conta de luz tem acréscimos por bandeiras (verde, amarela, vermelha). A calculadora usa só a tarifa base.</p>
+            <div class="code-block mt-2">
+              <strong>Exemplo:</strong><br>
+              • Tarifa base: R$ 0,80/kWh<br>
+              • Com bandeira vermelha patamar 2: +R$ 0,07/kWh<br>
+              • Tarifa final: R$ 0,87/kWh (9% mais cara!)
+            </div>
+          </div>
+
+          <div class="bg-slate-800/40 p-4 rounded-lg border border-emerald-500/20">
+            <strong class="text-emerald-300">2. Impostos e taxas adicionais</strong>
+            <p class="text-sm mt-2">A conta de luz inclui impostos (ICMS, PIS, COFINS), iluminação pública, etc. A calculadora considera só o consumo puro.</p>
+            <ul class="list-disc list-inside ml-4 mt-2 text-xs">
+              <li>ICMS: varia de 12% a 25% conforme o estado</li>
+              <li>PIS/COFINS: ~3-4%</li>
+              <li>Contribuição de Iluminação Pública (CIP): valor fixo mensal</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-800/40 p-4 rounded-lg border border-emerald-500/20">
+            <strong class="text-emerald-300">3. Estimativa de horas de uso imprecisa</strong>
+            <p class="text-sm mt-2">É difícil estimar com precisão. Você pode estar:</p>
+            <ul class="list-disc list-inside ml-4 mt-2 text-xs">
+              <li>Subestimando o uso de alguns aparelhos</li>
+              <li>Superestimando outros</li>
+              <li>Esquecendo de aparelhos que ficam em standby</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-800/40 p-4 rounded-lg border border-emerald-500/20">
+            <strong class="text-emerald-300">4. Aparelhos não cadastrados</strong>
+            <p class="text-sm mt-2">Aparelhos frequentemente esquecidos:</p>
+            <ul class="list-disc list-inside ml-4 mt-2 text-xs">
+              <li>🔌 Roteador Wi-Fi (24h/dia, ~10-15W)</li>
+              <li>🔌 Carregadores deixados na tomada (5-10W cada)</li>
+              <li>🔌 TVs/aparelhos em standby (1-5W cada)</li>
+              <li>🔌 Bomba d'água</li>
+              <li>🔌 Portão eletrônico</li>
+              <li>🔌 Campainha eletrônica</li>
+              <li>🔌 Câmeras de segurança/DVR</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-800/40 p-4 rounded-lg border border-emerald-500/20">
+            <strong class="text-emerald-300">5. Tarifas diferenciadas</strong>
+            <p class="text-sm mt-2">Algumas distribuidoras cobram tarifas diferentes conforme:</p>
+            <ul class="list-disc list-inside ml-4 mt-2 text-xs">
+              <li>Horário de uso (ponta vs fora de ponta)</li>
+              <li>Quantidade consumida (tarifas progressivas)</li>
+              <li>Tipo de cliente (residencial, comercial, rural)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="destaque-green mt-6">
+          <strong>✅ Como melhorar a precisão:</strong>
+          <ol class="list-decimal list-inside ml-4 mt-2 space-y-1 text-sm">
+            <li>Anote o uso real dos aparelhos por 1 semana</li>
+            <li>Adicione TODOS os aparelhos, inclusive pequenos</li>
+            <li>Considere standby (1-2W por aparelho 24h/dia)</li>
+            <li>Use a tarifa COM impostos da sua conta de luz</li>
+            <li>Compare kWh (não só R$) - elimina variação de impostos</li>
+          </ol>
+        </div>
+
+        <div class="destaque-blue mt-4">
+          <strong>🎯 Margem aceitável:</strong> Diferença de até ±15% é normal e esperada. Se passar de 20%, revise seus dados cuidadosamente.
+        </div>
+      </div>
+    </details>
+
+    <details data-keywords="standby modo espera consumo fantasma aparelhos desligados led vermelho economizar">
+      <summary>
+        <span class="icon">💡</span>
+        <span>O que é consumo "standby" ou "vampiro"?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">Standby (ou consumo vampiro/fantasma) é a energia que aparelhos consomem mesmo quando "desligados" ou em modo de espera.</p>
+        
+        <div class="space-y-4">
+          <div class="destaque-red">
+            <strong>⚠️ Aparelhos comuns em standby e seus consumos:</strong>
+            <table class="tabela-exemplo mt-3">
+              <thead>
+                <tr>
+                  <th>Aparelho</th>
+                  <th>Consumo Standby</th>
+                  <th>kWh/mês*</th>
+                  <th>R$/ano**</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>TV LED</td>
+                  <td>1-5W</td>
+                  <td>~2,2 kWh</td>
+                  <td>~R$ 25</td>
+                </tr>
+                <tr>
+                  <td>Computador desktop</td>
+                  <td>2-8W</td>
+                  <td>~3,6 kWh</td>
+                  <td>~R$ 42</td>
+                </tr>
+                <tr>
+                  <td>Micro-ondas (relógio)</td>
+                  <td>2-4W</td>
+                  <td>~2,2 kWh</td>
+                  <td>~R$ 25</td>
+                </tr>
+                <tr>
+                  <td>Carregador de celular (vazio)</td>
+                  <td>0,5-2W</td>
+                  <td>~0,7 kWh</td>
+                  <td>~R$ 8</td>
+                </tr>
+                <tr>
+                  <td>Videogame</td>
+                  <td>1-15W</td>
+                  <td>~5,4 kWh</td>
+                  <td>~R$ 63</td>
+                </tr>
+                <tr>
+                  <td>Roteador Wi-Fi</td>
+                  <td>5-15W</td>
+                  <td>~7,2 kWh</td>
+                  <td>~R$ 84</td>
+                </tr>
+                <tr>
+                  <td>Cafeteira (visor digital)</td>
+                  <td>1-3W</td>
+                  <td>~1,4 kWh</td>
+                  <td>~R$ 16</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-xs mt-2">* Considerando 24h/dia, 30 dias | ** Tarifa R$ 0,97/kWh</p>
+          </div>
+
+          <div class="code-block mt-4">
+            <strong>💰 Impacto financeiro do standby:</strong><br><br>
+            
+            Uma casa com 10 aparelhos em standby (média 3W cada):<br>
+            • Consumo: 30W × 24h × 30 dias = 21,6 kWh/mês<br>
+            • Custo mensal: R$ 20,95<br>
+            • <strong>Custo anual: R$ 251,40</strong> 💸<br><br>
+            
+            Esse dinheiro vai literalmente para o "nada"!
+          </div>
+
+          <div class="destaque-green mt-4">
+            <strong>✅ Como reduzir o consumo standby:</strong>
+            <ol class="list-decimal list-inside ml-4 mt-2 space-y-2 text-sm">
+              <li><strong>Use filtros de linha com interruptor:</strong> Desligue todos os aparelhos de uma vez</li>
+              <li><strong>Tire da tomada:</strong> Carregadores, aparelhos que não usa diariamente</li>
+              <li><strong>Configurações de economia:</strong> Ative "desligamento completo" em TVs e consoles</li>
+              <li><strong>Tomadas inteligentes:</strong> Automatize o desligamento em horários específicos</li>
+            </ol>
+          </div>
+
+          <div class="destaque-blue mt-4">
+            <strong>🔍 Como identificar standby:</strong>
+            <ul class="list-disc list-inside ml-4 mt-2 text-sm">
+              <li>LED aceso (vermelho, azul, verde)</li>
+              <li>Visor digital mostrando relógio/informações</li>
+              <li>Aparelho quente ao toque mesmo "desligado"</li>
+              <li>Controle remoto ainda funciona (TV, ar-condicionado)</li>
+            </ul>
+          </div>
+
+          <div class="destaque mt-4">
+            <strong>💡 Na calculadora:</strong> Para contabilizar standby, adicione um aparelho chamado "Standby geral" com potência total estimada (ex: 30W) e 24 horas/dia.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details data-keywords="navegador melhor chrome firefox safari edge funciona compativel">
+      <summary>
+        <span class="icon">🌐</span>
+        <span>Qual navegador usar?</span>
+        <span class="arrow">▼</span>
+      </summary>
+      <div class="details-content">
+        <p class="mb-4">A calculadora funciona em todos os navegadores modernos, mas alguns oferecem melhor experiência.</p>
+        
+        <table class="tabela-exemplo">
+          <thead>
+            <tr>
+              <th>Navegador</th>
+              <th>Status</th>
+              <th>Observações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>🟢 Google Chrome</td>
+              <td><strong class="text-green-400">Excelente</strong></td>
+              <td>100% compatível, melhor performance</td>
+            </tr>
+            <tr>
+              <td>🟢 Microsoft Edge</td>
+              <td><strong class="text-green-400">Excelente</strong></td>
+              <td>Mesma engine do Chrome, funciona perfeitamente</td>
+            </tr>
+            <tr>
+              <td>🟢 Firefox</td>
+              <td><strong class="text-green-400">Excelente</strong></td>
+              <td>100% compatível, boa performance</td>
+            </tr>
+            <tr>
+              <td>🟢 Safari (Mac/iOS)</td>
+              <td><strong class="text-green-400">Muito bom</strong></td>
+              <td>Funciona perfeitamente em macOS e iOS</td>
+            </tr>
+            <tr>
+              <td>🟢 Brave</td>
+              <td><strong class="text-green-400">Excelente</strong></td>
+              <td>Baseado no Chrome, 100% compatível</td>
+            </tr>
+            <tr>
+              <td>🟢 Opera</td>
+              <td><strong class="text-green-400">Muito bom</strong></td>
+              <td>Baseado no Chrome, funciona bem</td>
+            </tr>
+            <tr>
+              <td>🟡 Internet Explorer</td>
+              <td><strong class="text-red-400">Não suportado</strong></td>
+              <td>Descontinuado pela Microsoft, use Edge</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="destaque-green mt-6">
+          <strong>✅ Recomendações:</strong>
+          <ul class="list-disc list-inside ml-4 mt-2 space-y-1 text-sm">
+            <li><strong>Desktop:</strong> Chrome ou Edge (melhor para gerar PDFs)</li>
+            <li><strong>Mac:</strong> Safari ou Chrome</li>
+            <li><strong>Android:</strong> Chrome</li>
+            <li><strong>iPhone/iPad:</strong> Safari ou Chrome</li>
+          </ul>
+        </div>
+
+        <div class="destaque-blue mt-4">
+          <strong>📱 Versões mínimas recomendadas:</strong>
+          <ul class="list-disc list-inside ml-4 mt-2 text-xs">
+            <li>Chrome/Edge: versão 90+ (2021+)</li>
+            <li>Firefox: versão 88+ (2021+)</li>
+            <li>Safari: versão 14+ (2020+)</li>
+          </ul>
+        </div>
+
+        <div class="destaque mt-4">
+          <strong>⚠️ Se tiver problemas:</strong>
+          <ol class="list-decimal list-inside ml-4 mt-2 text-sm">
+            <li>Atualize seu navegador para a versão mais recente</li>
+            <li>Limpe o cache (Ctrl+Shift+Del)</li>
+            <li>Desative extensões temporariamente</li>
+            <li>Teste em modo anônimo</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+
+    </div> <!-- Fim de #conteudoInstrucoes -->
+
+    <!-- Rodapé -->
+    <footer class="text-center text-slate-400 text-sm mt-16 pb-8 pt-8 border-t border-slate-700">
+      <p class="mb-2">⚡ Desenvolvido por Eletromagnéticos – 2025</p>
+      <p class="text-xs text-slate-500">Manual de instruções completo e atualizado</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // Sistema de busca em tempo real
+    const searchInput = document.getElementById('searchInput');
+    const allDetails = document.querySelectorAll('details');
+    
+    searchInput.addEventListener('input', function() {
+      const searchTerm = this.value.toLowerCase().trim();
+      
+      if (searchTerm === '') {
+        // Se busca vazia, mostra todos e fecha
+        allDetails.forEach(detail => {
+          detail.style.display = 'block';
+          detail.removeAttribute('open');
+        });
+        return;
+      }
+      
+      let foundCount = 0;
+      
+      allDetails.forEach(detail => {
+        const keywords = detail.getAttribute('data-keywords') || '';
+        const summaryText = detail.querySelector('summary').textContent.toLowerCase();
+        const contentText = detail.querySelector('.details-content').textContent.toLowerCase();
+        
+        // Busca nas keywords, título e conteúdo
+        const matches = keywords.includes(searchTerm) || 
+                       summaryText.includes(searchTerm) || 
+                       contentText.includes(searchTerm);
+        
+        if (matches) {
+          detail.style.display = 'block';
+          detail.setAttribute('open', ''); // Abre automaticamente os resultados
+          foundCount++;
+        } else {
+          detail.style.display = 'none';
+        }
+      });
+      
+      // Oculta títulos de categoria se não houver resultados naquela seção
+      document.querySelectorAll('.categoria-titulo').forEach(categoria => {
+        let nextElement = categoria.nextElementSibling;
+        let hasVisibleDetails = false;
+        
+        while (nextElement && !nextElement.classList.contains('categoria-titulo')) {
+          if (nextElement.tagName === 'DETAILS' && nextElement.style.display !== 'none') {
+            hasVisibleDetails = true;
+            break;
+          }
+          nextElement = nextElement.nextElementSibling;
+        }
+        
+        categoria.style.display = hasVisibleDetails ? 'flex' : 'none';
+      });
+    });
+
+    // Feedback visual na busca
+    searchInput.addEventListener('focus', function() {
+      this.parentElement.parentElement.style.boxShadow = '0 4px 20px rgba(250, 204, 21, 0.2)';
+    });
+
+    searchInput.addEventListener('blur', function() {
+      this.parentElement.parentElement.style.boxShadow = 'none';
+    });
+
+    // Atalho de teclado: Ctrl+F abre a busca
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+    });
+
+    // Smooth scroll ao clicar em links internos
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Animação de entrada dos details ao aparecer na tela
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '0';
+          entry.target.style.transform = 'translateY(20px)';
+          
+          setTimeout(() => {
+            entry.target.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }, 50);
+          
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Observa todos os details para animação
+    allDetails.forEach(detail => {
+      observer.observe(detail);
+    });
+
+    // Contador de resultados na busca
+    searchInput.addEventListener('input', function() {
+      const searchTerm = this.value.toLowerCase().trim();
+      
+      if (searchTerm) {
+        const visibleCount = Array.from(allDetails).filter(d => d.style.display !== 'none').length;
+        const totalCount = allDetails.length;
+        
+        // Cria/atualiza mensagem de contagem
+        let countMsg = document.getElementById('searchCount');
+        if (!countMsg) {
+          countMsg = document.createElement('p');
+          countMsg.id = 'searchCount';
+          countMsg.className = 'text-xs text-slate-400 mt-2 ml-1';
+          searchInput.parentElement.parentElement.appendChild(countMsg);
+        }
+        
+        if (visibleCount === 0) {
+          countMsg.textContent = '❌ Nenhum resultado encontrado';
+          countMsg.className = 'text-xs text-red-400 mt-2 ml-1';
+        } else {
+          countMsg.textContent = `✅ ${visibleCount} resultado${visibleCount > 1 ? 's' : ''} encontrado${visibleCount > 1 ? 's' : ''}`;
+          countMsg.className = 'text-xs text-green-400 mt-2 ml-1';
+        }
+      } else {
+        const countMsg = document.getElementById('searchCount');
+        if (countMsg) {
+          countMsg.textContent = 'Digite palavras-chave para filtrar os tópicos';
+          countMsg.className = 'text-xs text-slate-400 mt-2 ml-1';
+        }
+      }
+    });
+
+    console.log('✅ Sistema de instruções carregado com sucesso!');
+    console.log(`📚 ${allDetails.length} tópicos disponíveis`);
+  </script>
+
+</body>
+</html>

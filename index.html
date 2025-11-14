@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoEnergy - Simulador Sustentável de Consumo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+    
+    * {
+      font-family: 'Poppins', system-ui, sans-serif;
+    }
+
+    /* Fundo ecológico suave */
+    body {
+      background: linear-gradient(160deg, #071b16, #0b2a22, #123a2e, #0a211b);
+      background-attachment: fixed;
+      color: #e8f5e9;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Textura orgânica super sutil */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Remover brilhos/partículas/folhas animadas */
+    .eco-background,
+    .leaf-pattern,
+    .floating-leaf,
+    .co2-particle {
+      display: none !important;
+    }
+
+    /* Navbar ECO mais suave */
+    .glass-eco {
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    /* Título eco com identidade, sem neon */
+    .hero-title {
+      background: linear-gradient(135deg, #8ef6c8, #7edfc1, #98e0dd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Botão orgânico */
+    .btn-eco {
+      background: linear-gradient(135deg, #0e6f50, #0b4f3c);
+      border: none;
+      transition: 0.3s;
+    }
+    .btn-eco:hover {
+      background: linear-gradient(135deg, #0b5a45, #09392b);
+      transform: translateY(-3px);
+    }
+
+    /* Cards eco equilibrados */
+    .feature-card-eco {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(6px);
+      transition: 0.3s;
+    }
+    .feature-card-eco:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.18);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+  
+  <!-- Navbar -->
+  <nav class="glass-eco flex items-center justify-between px-6 py-4 sticky top-0 z-50">
+    <h1 class="text-xl font-bold text-emerald-300 flex items-center gap-2">
+      🌿 EcoEnergy
+    </h1>
+    <div class="space-x-6 text-sm font-medium">
+      <a href="index.html" class="text-emerald-300 font-semibold">🏠 Início</a>
+      <a href="calculadora.html" class="text-slate-300 hover:text-emerald-300">⚙️ Calculadora</a>
+      <a href="instrucoes.html" class="text-slate-300 hover:text-emerald-300">📘 Instruções</a>
+      <a href="dicas.html" class="text-slate-300 hover:text-emerald-300">💡 Dicas Eco</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <main class="flex-1 flex flex-col items-center text-center p-6">
+    <h2 class="hero-title text-5xl md:text-7xl font-extrabold leading-tight mt-16">
+      Economize Energia,<br>Preserve o Planeta
+    </h2>
+
+    <p class="text-lg md:text-xl mt-6 max-w-3xl text-slate-200">
+      Cada escolha consciente ajuda a construir um futuro sustentável.
+    </p>
+
+    <a href="calculadora.html"
+       class="btn-eco inline-flex items-center gap-3 px-10 py-4 text-white font-bold text-lg rounded-full mt-10">
+      🌱 Calcular Meu Consumo de Energia
+    </a>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-20 max-w-5xl mx-auto">
+      <div class="feature-card-eco rounded-2xl p-8 text-center">
+        <div class="text-4xl font-extrabold text-emerald-300">30%</div>
+        <p class="mt-3 text-emerald-200 font-bold text-xl">Economia Potencial</p>
+      </div>
+
+      <div class="feature-card-eco rounded-2xl p-8 text-center">
+        <div class="text-4xl font-extrabold text-blue-300">-CO₂</div>
+        <p class="mt-3 text-blue-200 font-bold text-xl">Menos Emissões</p>
+      </div>
+
+      <div class="feature-card-eco rounded-2xl p-8 text-center">
+        <div class="text-4xl font-extrabold text-purple-300">100%</div>
+        <p class="mt-3 text-purple-200 font-bold text-xl">Conscientização</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-8 text-slate-400 text-sm glass-eco border-t border-white/10 mt-12">
+    EcoEnergy — Gestão Ambiental Sustentável • 2025
+  </footer>
+
+</body>
+</html>
